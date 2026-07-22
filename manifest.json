@@ -1,0 +1,16 @@
+{
+  "name": "In Moses's Sandals: Staffs of Light",
+  "short_name": "Staffs of Light",
+  "description": "Interactive Bible adventure game (Exodus 3-7) by Bible Explorer Kids.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a0a00",
+  "theme_color": "#3a1d05",
+  "icons": [
+    { "src": "assets/images/logo%201.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/logo%201.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["games", "education", "kids"]
+}
