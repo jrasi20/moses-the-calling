@@ -1681,6 +1681,10 @@ loadImg('pharaoh',    'assets/images/pharaoh%20front.png');
 // v0.5 art that auto-swaps in when generated (falls back to drawn art)
 STAFF_COLORS.forEach(c => loadImg('staff_' + c.key, 'assets/images/' + encodeURI(c.img)));
 UPGRADES.forEach(u => loadImg('up_' + u.key, 'assets/images/' + encodeURI(u.img)));
+loadImg('courtFloor', 'assets/images/' + encodeURI('court floor tile.png'));
+loadImg('courtWall',  'assets/images/' + encodeURI('court wall pillar.png'));
+loadImg('courtThrone','assets/images/' + encodeURI('court throne.png'));
+loadImg('coverBg',    'assets/images/' + encodeURI('b2-cover-bg.png'));
 
 /* AUDIO */
 const AUDIO = {
@@ -1874,6 +1878,7 @@ function initLevel(){
   GAME.player.tx = pStart.x; GAME.player.ty = pStart.y;
   GAME.player.fx = pStart.x; GAME.player.fy = pStart.y;
   GAME.player.dx = 0; GAME.player.dy = 0; GAME.player.lerpMs = 0;
+  GAME.playerHome = { x:pStart.x, y:pStart.y };
 
   // competitive magicians — speed-matched racers for the staffs of light
   const plan = enemyPlan(GAME.levelIdx, diff);
@@ -1883,8 +1888,8 @@ function initLevel(){
     const cfg = plan[i];
     const sp = firstOpenNear(spawnPts[i % spawnPts.length].x, spawnPts[i % spawnPts.length].y);
     enemies.push({ id:cfg.id + '_' + i, kind:cfg.kind, color:cfg.color, isChief:!!cfg.isChief,
-      tx:sp.x, ty:sp.y, fx:sp.x, fy:sp.y, dx:0, dy:0, lastMoveMs:0, alive:true, panicked:false,
-      target:null, slowUntilMs:0, respawnAtMs:0, homeX:sp.x, homeY:sp.y });
+      tx:sp.x, ty:sp.y, fx:sp.x, fy:sp.y, dx:0, dy:-1, lastMoveMs:0, alive:true, panicked:false,
+      target:null, slowUntilMs:0, respawnAtMs:0, homeX:sp.x, homeY:sp.y, trail:[] });
   }
   GAME.enemies = enemies;
 
@@ -2460,7 +2465,29 @@ function reviveEnemy(e, nowMs){
   const p = GAME.player;
   if (Math.abs(s.x - p.tx) + Math.abs(s.y - p.ty) < 4){ s = firstOpenNear((mazeDim().cols>>1), 2); }
   e.alive = true; e.panicked = false; e.tx = s.x; e.ty = s.y; e.fx = s.x; e.fy = s.y;
-  e.dx = 0; e.dy = 0; e.target = null; e.lastMoveMs = nowMs; e.slowUntilMs = 0;
+  e.dx = 0; e.dy = -1; e.target = null; e.lastMoveMs = nowMs; e.slowUntilMs = 0; e.trail = [];
+}
+// Fair-duel setback: Moses touched a magician's beam of light. Kind, not fatal:
+// sent back to the start, drops a little gathered light, brief mercy shield.
+function playerHitEnemyBeam(nowMs){
+  if (nowMs < GAME.invulnUntilMs) return;
+  play('warn');
+  GAME.trail = [];
+  const P = GAME.player;
+  const home = GAME.playerHome || { x:P.tx, y:P.ty };
+  P.tx = home.x; P.ty = home.y; P.fx = home.x; P.fy = home.y;
+  P.dx = 0; P.dy = 0; P.lerpMs = nowMs;
+  GAME.invulnUntilMs = nowMs + 1400;         // brief mercy shield after respawn
+  cameraShake(6, 260);
+  GAME.cam.x = (P.fx + 0.5) * TILE - VIEW_W/2;
+  GAME.cam.y = (P.fy + 0.5) * TILE - VIEW_H/2;
+  const dropB = Math.min(GAME.brickCount, 3);
+  if (dropB > 0){ GAME.brickCount -= dropB; updateBrickWall(); }
+  GAME.score = Math.max(0, GAME.score - 20);
+  GAME.pharaohMood = 'glare'; GAME.pharaohMoodUntilMs = nowMs + 1600;
+  spawnParticles((P.fx+0.5)*TILE, (P.fy+0.5)*TILE, staffColor().glow, 12);
+  toast('A magician\'s beam caught you! Back to the start.');
+  updateHud();
 }
 function shoveEnemy(e){
   const dx = e.tx - GAME.player.tx, dy = e.ty - GAME.player.ty;
@@ -2503,6 +2530,7 @@ function gameTick(nowMs){
   while (GAME.trail.length && nowMs - GAME.trail[0].t > TRAIL_MS) GAME.trail.shift();
 
   const eBase = Math.round(baseInterval * diffCfg.enemySpeedMul);
+  const ETRAIL_MS = 780;
   for (const e of GAME.enemies){
     if (!e.alive){ if (nowMs >= e.respawnAtMs) reviveEnemy(e, nowMs); continue; }
     let interval = e.panicked ? ENEMY_FLEE_MS : eBase;
@@ -2511,27 +2539,42 @@ function gameTick(nowMs){
     if (nowMs - e.lastMoveMs >= interval){
       e.lastMoveMs = nowMs;
       const mv = decideEnemyMove(e, nowMs);
-      if (mv){ e.tx = mv.x; e.ty = mv.y; e.dx = mv.dx; e.dy = mv.dy; }
+      if (mv){
+        e.trail.push({ x:e.tx, y:e.ty, t:nowMs });       // magician's beam of light
+        if (e.trail.length > 16) e.trail.shift();
+        e.tx = mv.x; e.ty = mv.y; e.dx = mv.dx; e.dy = mv.dy;
+      }
     }
+    while (e.trail.length && nowMs - e.trail[0].t > ETRAIL_MS) e.trail.shift();
     e.fx = e.fx + (e.tx - e.fx) * 0.28;
     e.fy = e.fy + (e.ty - e.fy) * 0.28;
   }
 
-  // Radiant Trail upgrade — light slows crossing magicians
-  if (STAFF.upgrades.trail && GAME.trail.length){
-    for (const e of GAME.enemies){
-      if (!e.alive || e.panicked) continue;
-      for (let k = GAME.trail.length - 1; k >= 0; k--){
-        if (GAME.trail[k].x === e.tx && GAME.trail[k].y === e.ty){ e.slowUntilMs = Math.max(e.slowUntilMs, nowMs + 700); break; }
-      }
-    }
-  }
-
-  // player swallows magicians (Ex 7:12); Bounce shoves crowders back
+  // ---- Fair-duel beam collisions — the "swallowing" of Exodus 7:12 ----
+  // Moses swallows a magician whose staff shares his cell OR touches his beam.
+  const pBeam = {};
+  for (let k = 0; k < GAME.trail.length; k++){ pBeam[GAME.trail[k].x + ',' + GAME.trail[k].y] = 1; }
   for (const e of GAME.enemies){
     if (!e.alive) continue;
-    if (e.tx === GAME.player.tx && e.ty === GAME.player.ty){ absorbStaff(e); }
-    else if (STAFF.upgrades.bounce && (Math.abs(e.tx - GAME.player.tx) + Math.abs(e.ty - GAME.player.ty)) === 1){ shoveEnemy(e); }
+    const sameCell = (e.tx === GAME.player.tx && e.ty === GAME.player.ty);
+    if (sameCell || pBeam[e.tx + ',' + e.ty]){ absorbStaff(e); continue; }
+    if (STAFF.upgrades.trail && !e.panicked){
+      for (let k = GAME.trail.length - 1; k >= 0; k--){
+        if (Math.abs(GAME.trail[k].x - e.tx) + Math.abs(GAME.trail[k].y - e.ty) === 1){ e.slowUntilMs = Math.max(e.slowUntilMs, nowMs + 700); break; }
+      }
+    }
+    if (STAFF.upgrades.bounce && (Math.abs(e.tx - GAME.player.tx) + Math.abs(e.ty - GAME.player.ty)) === 1){ shoveEnemy(e); }
+  }
+  // Moses running into a magician's beam -> gentle setback (unless mercy-shielded)
+  if (nowMs >= GAME.invulnUntilMs){
+    for (const e of GAME.enemies){
+      if (!e.alive) continue;
+      let hit = false;
+      for (let k = e.trail.length - 1; k >= 0; k--){
+        if (e.trail[k].x === GAME.player.tx && e.trail[k].y === GAME.player.ty){ hit = true; break; }
+      }
+      if (hit){ playerHitEnemyBeam(nowMs); break; }
+    }
   }
   // pickups — player collects; competing magicians steal
   for (let i = GAME.pickups.length - 1; i >= 0; i--){
@@ -2666,6 +2709,154 @@ function enemySprite(e){
   return IMG.magFront;
 }
 
+function imgOk(k){ const i = IMG[k]; return i && i.complete && i.naturalWidth; }
+function hexa(hex, a){
+  hex = hex || '#ffffff';
+  if (hex.charAt(0) !== '#') return hex;
+  let r, g, b;
+  if (hex.length === 4){ r = parseInt(hex[1]+hex[1],16); g = parseInt(hex[2]+hex[2],16); b = parseInt(hex[3]+hex[3],16); }
+  else { r = parseInt(hex.substr(1,2),16); g = parseInt(hex.substr(3,2),16); b = parseInt(hex.substr(5,2),16); }
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+function drawGodRays(nowMs){
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 3; i++){
+    const sway = Math.sin(nowMs/4200 + i*2.1) * VIEW_W * 0.08;
+    const cxr = VIEW_W * (0.24 + i*0.27) + sway;
+    ctx.globalAlpha = 0.05 + 0.03 * (0.5 + 0.5*Math.sin(nowMs/2600 + i));
+    const rg = ctx.createLinearGradient(cxr, 0, cxr + VIEW_W*0.1, VIEW_H);
+    rg.addColorStop(0, 'rgba(255,225,150,0.9)'); rg.addColorStop(1, 'rgba(255,180,80,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.moveTo(cxr - VIEW_W*0.03, -10);
+    ctx.lineTo(cxr + VIEW_W*0.03, -10);
+    ctx.lineTo(cxr + VIEW_W*0.20, VIEW_H+10);
+    ctx.lineTo(cxr + VIEW_W*0.10, VIEW_H+10);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBackdrop(nowMs){
+  if (imgOk('coverBg')){
+    // painted hall art, gently parallaxed
+    const iw = VIEW_W * 1.15, ih = VIEW_H * 1.15;
+    const ox = -(GAME.cam.x * 0.04) - (iw - VIEW_W)/2;
+    const oy = -(GAME.cam.y * 0.04) - (ih - VIEW_H)/2;
+    ctx.drawImage(IMG.coverBg, ox, oy, iw, ih);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    g.addColorStop(0, '#2b1809'); g.addColorStop(0.55, '#1b0f05'); g.addColorStop(1, '#100a03');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    // receding pillar silhouettes (parallax)
+    const par = 0.16, pw = VIEW_W / 5;
+    let ox = -(GAME.cam.x * par); ox = ((ox % pw) + pw) % pw;
+    for (let i = -1; i < 6; i++){
+      const x = i * pw + ox;
+      const pg = ctx.createLinearGradient(x, 0, x + pw*0.62, 0);
+      pg.addColorStop(0, 'rgba(0,0,0,0)'); pg.addColorStop(0.5, 'rgba(70,42,16,0.55)'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = pg; ctx.fillRect(x, 0, pw*0.62, VIEW_H*0.66);
+      ctx.fillStyle = 'rgba(255,205,120,0.05)'; ctx.fillRect(x + pw*0.24, 0, pw*0.14, VIEW_H*0.66);
+    }
+    // distant throne glow
+    const ty = VIEW_H*0.13 - GAME.cam.y*0.05;
+    const tg = ctx.createRadialGradient(VIEW_W/2, ty, 4, VIEW_W/2, ty, VIEW_W*0.42);
+    tg.addColorStop(0, 'rgba(255,205,95,0.22)'); tg.addColorStop(1, 'rgba(255,160,40,0)');
+    ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(VIEW_W/2, ty, VIEW_W*0.42, 0, Math.PI*2); ctx.fill();
+  }
+  drawGodRays(nowMs);
+}
+function drawFloorTile(x, y, px, py){
+  if (imgOk('courtFloor')){ ctx.drawImage(IMG.courtFloor, px, py, TILE, TILE); return; }
+  // low-contrast painted sandstone (reads as one surface, not a checkerboard)
+  const v = (x*13 + y*7) % 3;
+  ctx.fillStyle = v === 0 ? '#c8a065' : (v === 1 ? '#c39a5e' : '#bd945a');
+  ctx.fillRect(px, py, TILE, TILE);
+  ctx.strokeStyle = 'rgba(255,214,140,0.10)'; ctx.lineWidth = 1;
+  ctx.strokeRect(px + 1.5, py + 1.5, TILE - 3, TILE - 3);
+  if (((x + y) % 4) === 0){
+    ctx.strokeStyle = 'rgba(120,80,30,0.16)';
+    ctx.beginPath();
+    ctx.moveTo(px + TILE/2, py + TILE*0.3);
+    ctx.lineTo(px + TILE*0.7, py + TILE/2);
+    ctx.lineTo(px + TILE/2, py + TILE*0.7);
+    ctx.lineTo(px + TILE*0.3, py + TILE/2);
+    ctx.closePath(); ctx.stroke();
+  }
+}
+function drawPillar(x, y, px, py){
+  ctx.fillStyle = 'rgba(0,0,0,0.26)';
+  ctx.fillRect(px + TILE*0.16, py + TILE*0.16, TILE, TILE);   // raised drop shadow
+  if (imgOk('courtWall')){ ctx.drawImage(IMG.courtWall, px, py, TILE, TILE); return; }
+  const g = ctx.createLinearGradient(px, py, px, py + TILE);
+  g.addColorStop(0, '#7c5a2c'); g.addColorStop(0.5, '#4a2f14'); g.addColorStop(1, '#2c1b09');
+  ctx.fillStyle = g; ctx.fillRect(px, py, TILE, TILE);
+  ctx.fillStyle = 'rgba(255,214,140,0.16)'; ctx.fillRect(px, py, TILE, TILE*0.14);
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(px, py + TILE*0.86, TILE, TILE*0.14);
+  ctx.fillStyle = 'rgba(255,214,140,0.13)';
+  ctx.fillRect(px + TILE*0.44, py + TILE*0.28, TILE*0.06, TILE*0.42);
+  ctx.fillRect(px + TILE*0.3, py + TILE*0.4, TILE*0.4, TILE*0.05);
+  ctx.strokeStyle = 'rgba(255,215,118,0.22)'; ctx.lineWidth = 1;
+  ctx.strokeRect(px + 0.5, py + 0.5, TILE - 1, TILE - 1);
+}
+// A tapering, fading ribbon of light — the staff's radiance, never a creature.
+function drawRibbon(trail, hx, hy, pal, nowMs, maxAge, wide){
+  if (!trail || trail.length < 1) return;
+  const start = Math.max(0, trail.length - 26);
+  const pts = [];
+  for (let i = start; i < trail.length; i++){
+    pts.push({ x:(trail[i].x + 0.5)*TILE, y:(trail[i].y + 0.5)*TILE, age:(nowMs - trail[i].t)/maxAge });
+  }
+  pts.push({ x:(hx + 0.5)*TILE, y:(hy + 0.5)*TILE, age:0 });
+  if (pts.length < 2) return;
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.shadowColor = pal.glow; ctx.shadowBlur = 7;
+  const n = pts.length;
+  for (let i = 1; i < n; i++){
+    const a0 = pts[i-1], a1 = pts[i];
+    const t = i / n;
+    const fade = Math.max(0, 1 - a1.age);
+    if (fade <= 0.02) continue;
+    ctx.globalAlpha = 0.5 * fade;
+    ctx.strokeStyle = pal.glow;
+    ctx.lineWidth = TILE * (0.1 + 0.4*t) * wide;
+    ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke();
+    ctx.globalAlpha = 0.6 * fade;
+    ctx.strokeStyle = pal.core;
+    ctx.lineWidth = TILE * (0.04 + 0.16*t) * wide;
+    ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+function staffAngle(dx, dy){ if (!dx && !dy) dy = -1; return Math.atan2(dx, -dy); }
+function drawStaffToken(cx, cy, ang, pal, opt){
+  opt = opt || {};
+  const L = TILE * 0.6, r = TILE * 0.15;
+  const hr = TILE * (opt.big ? 1.0 : (opt.small ? 0.6 : 0.74));
+  const hg = ctx.createRadialGradient(cx, cy, 2, cx, cy, hr);
+  hg.addColorStop(0, hexa(pal.core, opt.dark ? 0.55 : 0.75)); hg.addColorStop(1, hexa(pal.glow, 0));
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, hr, 0, Math.PI*2); ctx.fill();
+  ctx.save();
+  ctx.translate(cx, cy); ctx.rotate(ang);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = opt.dark ? '#5f4220' : '#e7c684';
+  ctx.lineWidth = TILE * 0.13;
+  ctx.beginPath(); ctx.moveTo(0, L*0.48); ctx.lineTo(0, -L*0.32); ctx.stroke();
+  ctx.strokeStyle = opt.dark ? '#8a6836' : '#fff2c8';
+  ctx.lineWidth = TILE * 0.045;
+  ctx.beginPath(); ctx.moveTo(-TILE*0.02, L*0.4); ctx.lineTo(-TILE*0.02, -L*0.24); ctx.stroke();
+  ctx.strokeStyle = opt.dark ? '#5f4220' : '#e7c684';
+  ctx.lineWidth = TILE * 0.1;
+  ctx.beginPath(); ctx.arc(TILE*0.09, -L*0.34, TILE*0.11, Math.PI*0.9, Math.PI*2.35); ctx.stroke();
+  const gg = ctx.createRadialGradient(0, -L*0.42, 0, 0, -L*0.42, r*1.8);
+  gg.addColorStop(0, '#fff8e7'); gg.addColorStop(0.4, pal.core); gg.addColorStop(1, hexa(pal.glow, 0));
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -L*0.42, r*1.8, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = pal.core; ctx.beginPath(); ctx.arc(0, -L*0.42, r*0.7, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff8e7'; ctx.beginPath(); ctx.arc(-r*0.2, -L*0.42 - r*0.2, r*0.24, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
 function render(nowMs){
   const { cols, rows } = mazeDim();
   const W = cols * TILE;
@@ -2675,65 +2866,36 @@ function render(nowMs){
     shakeDx = (Math.random() * 2 - 1) * GAME.shakeAmp;
     shakeDy = (Math.random() * 2 - 1) * GAME.shakeAmp;
   }
-  // clear + ambient background (viewport space)
+  // 1) parallax throne-hall backdrop (screen space)
   ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-  const _bg = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-  _bg.addColorStop(0, '#221206'); _bg.addColorStop(1, '#160a02');
-  ctx.fillStyle = _bg; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  drawBackdrop(nowMs);
+
   ctx.save();
   ctx.translate(-GAME.cam.x + shakeDx, -GAME.cam.y + shakeDy);
   const _vx0 = GAME.cam.x, _vy0 = GAME.cam.y, _vx1 = GAME.cam.x + VIEW_W, _vy1 = GAME.cam.y + VIEW_H;
-
-  // player light-trail (staff colour) — the glowing paper.io wake
-  if (GAME.trail.length){
-    const _tc = staffColor();
-    for (let i=0; i<GAME.trail.length; i++){
-      const tr = GAME.trail[i];
-      const age = (nowMs - tr.t) / 950; if (age > 1) continue;
-      ctx.globalAlpha = Math.max(0, (1 - age) * (STAFF.upgrades.trail ? 0.55 : 0.4));
-      ctx.fillStyle = _tc.glow;
-      const cx = (tr.x + 0.5) * TILE, cy = (tr.y + 0.5) * TILE;
-      ctx.beginPath(); ctx.arc(cx, cy, TILE * 0.3 * (1 - age * 0.4), 0, Math.PI*2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  // floor + walls (culled to the camera view)
   const _cx0 = clampi(Math.floor(_vx0/TILE) - 1, 0, cols-1);
   const _cy0 = clampi(Math.floor(_vy0/TILE) - 1, 0, rows-1);
   const _cx1 = clampi(Math.ceil(_vx1/TILE) + 1, 0, cols);
   const _cy1 = clampi(Math.ceil(_vy1/TILE) + 1, 0, rows);
+
+  // 2) floor tiles
   for (let y=_cy0; y<_cy1; y++){
     for (let x=_cx0; x<_cx1; x++){
-      const px = x * TILE, py = y * TILE;
-      if (isWall(x, y)){
-        const grad = ctx.createLinearGradient(px, py, px, py + TILE);
-        grad.addColorStop(0, '#6a4a22');
-        grad.addColorStop(0.5, '#3a2410');
-        grad.addColorStop(1, '#6a4a22');
-        ctx.fillStyle = grad;
-        ctx.fillRect(px, py, TILE, TILE);
-        ctx.fillStyle = 'rgba(255,215,118,0.12)';
-        ctx.fillRect(px, py, TILE, 2);
-        ctx.fillRect(px, py + TILE - 2, TILE, 2);
-        // brick texture
-        if (((x + y) % 2 === 0)){
-          ctx.fillStyle = 'rgba(40,20,8,0.4)';
-          ctx.fillRect(px + TILE*0.5 - 0.5, py + TILE*0.3, 1, TILE*0.4);
-        }
-      } else {
-        ctx.fillStyle = ((x+y)&1) ? '#d2a86b' : '#c89b58';
-        ctx.fillRect(px, py, TILE, TILE);
-        if (((x*7 + y*13) % 6) === 0){
-          ctx.fillStyle = 'rgba(120,70,30,0.24)';
-          ctx.beginPath(); ctx.arc(px + TILE/2, py + TILE/2, TILE*0.07, 0, Math.PI*2); ctx.fill();
-        }
-        ctx.strokeStyle = 'rgba(90,55,20,0.3)';
-        ctx.lineWidth = 0.5;
-        ctx.strokeRect(px + 0.25, py + 0.25, TILE - 0.5, TILE - 0.5);
-      }
+      if (!isWall(x, y)) drawFloorTile(x, y, x*TILE, y*TILE);
     }
   }
+  // 3) raised pillars (after the floor so their shadows fall on it)
+  for (let y=_cy0; y<_cy1; y++){
+    for (let x=_cx0; x<_cx1; x++){
+      if (isWall(x, y)) drawPillar(x, y, x*TILE, y*TILE);
+    }
+  }
+  // 4) beams of light — magicians first, Moses on top
+  for (const e of GAME.enemies){
+    if (!e.alive) continue;
+    drawRibbon(e.trail, e.fx, e.fy, { core:'#fff2d8', glow:e.color }, nowMs, 780, e.isChief ? 1.05 : 0.8);
+  }
+  drawRibbon(GAME.trail, GAME.player.fx, GAME.player.fy, staffColor(), nowMs, 950, STAFF.upgrades.trail ? 1.25 : 1.0);
   // torches at corners — flickering
   for (const t of GAME.torches){
     if (!t || isWall(t.x, t.y)) continue;
@@ -2781,108 +2943,36 @@ function render(nowMs){
     ctx.fillStyle = 'rgba(255,235,170,' + d.a + ')';
     ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2); ctx.fill();
   }
-  // enemies
+  // magician staffs (the competitors) — a dark rod with a coloured gem
   for (const e of GAME.enemies){
     if (!e.alive) continue;
-    const ex = (e.fx + 0.5) * TILE;
-    const ey = (e.fy + 0.5) * TILE;
-    const bob = Math.sin(nowMs / 380 + e.tx * 0.5) * 1.8;
-    const pulse = 0.5 + 0.5 * Math.sin(nowMs / 280 + (e.id.charCodeAt(0) || 1));
-    const cr = TILE * (0.48 + 0.18 * pulse) * (e.isChief ? 1.25 : 1);
-    const cg = ctx.createRadialGradient(ex, ey + bob, 2, ex, ey + bob, cr);
-    cg.addColorStop(0, e.color);
-    cg.addColorStop(0.5, e.color);
-    cg.addColorStop(1, e.color + '00');
-    ctx.globalAlpha = e.panicked ? 0.45 : 0.65;
-    ctx.fillStyle = cg;
-    ctx.beginPath(); ctx.arc(ex, ey + bob, cr, 0, Math.PI*2); ctx.fill();
-    ctx.globalAlpha = 1;
-    const sp = enemySprite(e);
-    const spW = TILE * (e.isChief ? 1.5 : 1.28);
-    const spH = TILE * (e.isChief ? 1.8 : 1.52);
-    if (sp && sp.complete && sp.naturalWidth){
-      ctx.save();
-      if (e.panicked){
-        ctx.translate(ex, ey + bob);
-        ctx.rotate(Math.sin(nowMs / 80) * 0.18);
-        ctx.translate(-ex, -(ey + bob));
-      }
-      ctx.drawImage(sp, ex - spW/2, ey + bob - spH/2 - TILE*0.05, spW, spH);
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = e.isChief ? 0.35 : 0.55;
-      ctx.fillStyle = e.color;
-      ctx.fillRect(ex - spW/2, ey + bob - spH/2 - TILE*0.05, spW, spH);
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.restore();
-    } else {
-      ctx.fillStyle = e.color;
-      ctx.fillRect(ex - TILE*0.2, ey + bob - TILE*0.32, TILE*0.4, TILE*0.64);
-    }
-    // staff in hand
+    const ex = (e.fx + 0.5) * TILE, ey = (e.fy + 0.5) * TILE;
+    const bob = Math.sin(nowMs/380 + e.tx*0.5) * 1.5;
     ctx.save();
-    ctx.translate(ex + TILE*0.18, ey + bob - TILE*0.1);
-    ctx.fillStyle = e.color;
-    ctx.fillRect(-1, -TILE*0.22, 2, TILE*0.42);
-    ctx.fillStyle = '#fff8e7';
-    ctx.beginPath(); ctx.arc(0, -TILE*0.22, 2.5, 0, Math.PI*2); ctx.fill();
+    if (e.panicked) ctx.globalAlpha = 0.55 + 0.45*Math.sin(nowMs/70);
+    drawStaffToken(ex, ey + bob, staffAngle(e.dx, e.dy), { core:e.color, glow:e.color }, { dark:true, big:e.isChief });
+    ctx.globalAlpha = 1;
     ctx.restore();
-    // chief crown
     if (e.isChief){
       ctx.fillStyle = '#ffd976';
       ctx.beginPath();
-      ctx.moveTo(ex - TILE*0.18, ey + bob - TILE*0.62);
-      ctx.lineTo(ex - TILE*0.10, ey + bob - TILE*0.74);
-      ctx.lineTo(ex, ey + bob - TILE*0.62);
-      ctx.lineTo(ex + TILE*0.10, ey + bob - TILE*0.74);
-      ctx.lineTo(ex + TILE*0.18, ey + bob - TILE*0.62);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(ex - TILE*0.16, ey + bob - TILE*0.52);
+      ctx.lineTo(ex - TILE*0.08, ey + bob - TILE*0.64);
+      ctx.lineTo(ex, ey + bob - TILE*0.52);
+      ctx.lineTo(ex + TILE*0.08, ey + bob - TILE*0.64);
+      ctx.lineTo(ex + TILE*0.16, ey + bob - TILE*0.52);
+      ctx.closePath(); ctx.fill();
     }
   }
-  // Moses
+  // Moses's staff of light (the player) — a radiant golden scepter
   const ppx = (GAME.player.fx + 0.5) * TILE;
   const ppy = (GAME.player.fy + 0.5) * TILE;
-  const moseBob = (GAME.player.dx === 0 && GAME.player.dy === 0) ? Math.sin(nowMs / 600) * 1.4 : 0;
   const invuln = (nowMs < GAME.invulnUntilMs);
-  const haloR = TILE * (invuln ? 1.1 : 0.7) * (0.85 + 0.15 * Math.sin(nowMs/220));
-  const hg = ctx.createRadialGradient(ppx, ppy + moseBob, 2, ppx, ppy + moseBob, haloR);
-  if (invuln){
-    hg.addColorStop(0, 'rgba(255,250,200,0.95)');
-    hg.addColorStop(0.4, 'rgba(255,180,60,0.6)');
-    hg.addColorStop(1, 'rgba(255,140,30,0)');
-  } else {
-    hg.addColorStop(0, 'rgba(255,235,170,0.85)');
-    hg.addColorStop(0.45, 'rgba(255,200,90,0.45)');
-    hg.addColorStop(1, 'rgba(255,170,40,0)');
-  }
-  ctx.fillStyle = hg;
-  ctx.beginPath(); ctx.arc(ppx, ppy + moseBob, haloR, 0, Math.PI*2); ctx.fill();
-  const msp = spriteFor('moses');
-  const mspW = TILE * 1.34;
-  const mspH = TILE * 1.58;
-  if (msp && msp.complete && msp.naturalWidth){
-    ctx.drawImage(msp, ppx - mspW/2, ppy + moseBob - mspH/2 - TILE*0.05, mspW, mspH);
-  } else {
-    ctx.fillStyle = '#d2a85a';
-    ctx.beginPath();
-    ctx.ellipse(ppx, ppy + moseBob - TILE*0.05, TILE*0.24, TILE*0.34, 0, 0, Math.PI*2);
-    ctx.fill();
-    ctx.fillStyle = '#fff8e7';
-    ctx.beginPath(); ctx.arc(ppx, ppy + moseBob - TILE*0.3, TILE*0.13, 0, Math.PI*2); ctx.fill();
-  }
-  // staff of light — glows in the player's chosen colour
-  const _sc = staffColor();
+  const moseBob = (GAME.player.dx === 0 && GAME.player.dy === 0) ? Math.sin(nowMs/600) * 1.4 : 0;
   ctx.save();
-  ctx.translate(ppx + TILE*0.24, ppy + moseBob - TILE*0.05);
-  ctx.fillStyle = _sc.glow;
-  ctx.fillRect(-1.9, -TILE*0.38, 3.8, TILE*0.68);
-  const tgrad = ctx.createRadialGradient(0, -TILE*0.38, 0, 0, -TILE*0.38, 8);
-  tgrad.addColorStop(0, '#fff8e7');
-  tgrad.addColorStop(0.5, _sc.core);
-  tgrad.addColorStop(1, 'rgba(255,250,200,0)');
-  ctx.fillStyle = tgrad;
-  ctx.beginPath(); ctx.arc(0, -TILE*0.38, 8, 0, Math.PI*2); ctx.fill();
+  if (invuln) ctx.globalAlpha = 0.55 + 0.45*Math.sin(nowMs/80);
+  drawStaffToken(ppx, ppy + moseBob, staffAngle(GAME.player.dx, GAME.player.dy), staffColor(), { big:invuln });
+  ctx.globalAlpha = 1;
   ctx.restore();
 
   // particles
@@ -2893,11 +2983,13 @@ function render(nowMs){
     ctx.beginPath(); ctx.arc(p.x, p.y, 2.8 * a, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  if (invuln){
-    ctx.fillStyle = 'rgba(255,215,118,0.06)';
-    ctx.fillRect(0, 0, W, H);
-  }
   ctx.restore();
+
+  // warm vignette + shining tint (screen space)
+  const vg = ctx.createRadialGradient(VIEW_W/2, VIEW_H*0.46, Math.min(VIEW_W,VIEW_H)*0.34, VIEW_W/2, VIEW_H*0.5, Math.max(VIEW_W,VIEW_H)*0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  if (invuln){ ctx.fillStyle = 'rgba(255,215,118,0.07)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
 }
 
 function drawPickup(pk, nowMs){
