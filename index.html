@@ -445,8 +445,9 @@
     box-shadow:0 0 10px rgba(255,215,118,0.7);
   }
 
-  /* floating brick-wall widget (the emotional consequence, compact) */
+  /* floating brick-wall widget — retired in the stealth-hunt (hidden) */
   .worker-panel{
+    display:none !important;
     position:absolute; z-index:9; pointer-events:none;
     left:8px; top:calc(env(safe-area-inset-top,0px) + 60px);
     width:132px;
@@ -628,6 +629,7 @@
   .dash-btn:active{ transform:scale(0.92); }
   .dash-btn.cool{ filter:grayscale(0.7) brightness(0.8); }
   .straw-btn{
+    display:none !important;
     width:60px; height:60px; border-radius:50%;
     background:rgba(30,14,3,0.55); border:1px solid rgba(255,215,118,0.4);
     backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
@@ -898,11 +900,11 @@
   <div class="cover-chip">CHAPTER 1 — EXODUS 7:8-13</div>
 
   <div class="story-card">
-    <h2>The Wall That Rises</h2>
-    <p>Stand before Pharaoh in his great court. Chase the magicians' staffs — every one you absorb sends bricks flying to the wall that the Israelites must build. Pharaoh withholds straw and demands the same work. God's promises strengthen his people.</p>
+    <h2>The Staff That Swallows</h2>
+    <p>Pharaoh's court is dark, and his magicians' staffs prowl the shadows hunting you. You are the staff of light. Sneak through the gloom, pick them off one by one, and swallow them all — just as Aaron's staff swallowed theirs. Duck into the shadows when they spot you.</p>
     <div class="verse-box">
-      "I will free you... I will deliver you... I will redeem you. I will take you as my own people, and I will be your God."
-      <span class="ref">- Exodus 6:6-7 (NIV)</span>
+      "Aaron's staff swallowed up their staffs."
+      <span class="ref">- Exodus 7:12 (NIV)</span>
     </div>
   </div>
 
@@ -998,7 +1000,7 @@
     <div class="hud-center">
       <span class="pill lvl" id="hudLevelTag">CH 1 · LV 1</span>
       <span class="pill" id="hudTime"><span class="dot" style="color:#ff8e74"></span><b id="hudTimeVal">90</b>s</span>
-      <span class="pill" id="hudStaffs"><span class="dot" style="color:#c878ff"></span><b id="hudStaffsVal">2</b></span>
+      <span class="pill" id="hudStaffs"><span class="dot" style="color:#c878ff"></span><b id="hudStaffsVal">2</b> left</span>
       <span class="pill" id="hudScore"><span class="dot" style="color:#ffd976"></span><b id="hudScoreVal">0</b></span>
     </div>
     <div class="circle-cluster">
@@ -1064,11 +1066,12 @@
   <div class="modal-box">
     <h2>How to Play</h2>
     <div class="modal-body" style="text-align:left;">
-      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🟡 You are Moses.</strong> Walk Pharaoh's court using arrows, WASD, the d-pad, or swipes.</p>
-      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">✨ Chase magicians' staffs.</strong> Each absorbed sends <b>+5 bricks flying</b> to the wall!</p>
-      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🌾 Collect pickups</strong> (manna, idol, scroll, jar) — every one shoots bricks at the wall.</p>
-      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🔥 Find the burning bush</strong> — 5 sec invincibility! Magicians flee.</p>
-      <p><strong style="color:#ffd976;">🧱 Finish the wall</strong> before time runs out. Beat 3 levels of Chapter 1.</p>
+      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">✨ You are the staff of light.</strong> Move with arrows, WASD, the d-pad, or swipes.</p>
+      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🐍 Sneak up on a calm magician staff</strong> and touch it to <b>swallow it</b> (Exodus 7:12).</p>
+      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">❗ A magician showing "!" has spotted you</strong> — it will chase. Don't let it catch you!</p>
+      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🌑 Duck into a shadow pool</strong> to vanish — the magicians lose you and calm down.</p>
+      <p style="margin-bottom:8px;"><strong style="color:#ffd976;">🔥 Grab the burning bush</strong> for a few seconds of blazing light — sweep them all up!</p>
+      <p><strong style="color:#ffd976;">🎯 Swallow every staff</strong> before time runs out. Beat 3 levels of Chapter 1.</p>
     </div>
     <div class="modal-verse">
       "I will be your God." <span class="ref">— Exodus 6:7 (NIV)</span>
@@ -1125,8 +1128,8 @@
 <!-- LOSE MODAL -->
 <div class="modal" id="loseModal">
   <div class="modal-box">
-    <h2>The wall still rises.</h2>
-    <div class="modal-body">Pharaoh inspects the work today, <span class="name" id="loseName">friend</span>. Tomorrow, you walk his road again.</div>
+    <h2>The magicians slipped away.</h2>
+    <div class="modal-body">Time ran out and some staffs escaped the light, <span class="name" id="loseName">friend</span>. Sneak through the shadows and try again.</div>
     <div class="modal-verse">
       "But Moses said to the Lord, 'Why, Lord, why have you brought trouble on this people?'"
       <span class="ref">— Exodus 5:22 (NIV)</span>
@@ -1837,7 +1840,7 @@ function startIntroFlash(){
     GAME.lastBlessingMs = now;
     GAME.lastEventCheckMs = now;
     GAME.lastFlameRespawnCheckMs = now;
-    toast('Chase the magicians! Every pickup builds bricks!');
+    toast('Sneak up and swallow the magician staffs — hide in the shadows!');
   }, 1900);
 }
 
@@ -1889,9 +1892,17 @@ function initLevel(){
     const sp = firstOpenNear(spawnPts[i % spawnPts.length].x, spawnPts[i % spawnPts.length].y);
     enemies.push({ id:cfg.id + '_' + i, kind:cfg.kind, color:cfg.color, isChief:!!cfg.isChief,
       tx:sp.x, ty:sp.y, fx:sp.x, fy:sp.y, dx:0, dy:-1, lastMoveMs:0, alive:true, panicked:false,
-      target:null, slowUntilMs:0, respawnAtMs:0, homeX:sp.x, homeY:sp.y, trail:[] });
+      target:null, slowUntilMs:0, respawnAtMs:0, homeX:sp.x, homeY:sp.y, trail:[],
+      alert:false, aware:false, seeing:false, noticeStart:0, seeUntil:0 });
   }
   GAME.enemies = enemies;
+  GAME.enemyTotal = enemies.length;
+
+  // hiding spots — shadowy alcoves where Moses cannot be seen (home is always one)
+  GAME.hideSpots = [ { x:pStart.x, y:pStart.y } ];
+  GAME.hidden = false;
+  const hideN = 5 + GAME.levelIdx;
+  for (let i=0; i<hideN; i++){ const s = findFreeTile(); if (s) GAME.hideSpots.push({ x:s.x, y:s.y }); }
 
   // a burning-bush flame at the center + a couple of staffs already on the field
   const fc = firstOpenNear((cols>>1), (rows>>1));
@@ -1980,7 +1991,10 @@ function updateHud(){
   if (GAME.straw <= 0) strawBtn.classList.add('empty'); else strawBtn.classList.remove('empty');
   const strawInd = $('strawIndicator');
   if (GAME.straw <= 5) strawInd.classList.add('drought'); else strawInd.classList.remove('drought');
-  const pct = Math.min(100, Math.floor((GAME.brickCount / GAME.brickQuota) * 100));
+  // progress = how many magician staffs have been swallowed
+  const total = GAME.enemyTotal || (GAME.enemies ? GAME.enemies.length : 1);
+  const caught = total - GAME.enemies.filter(e=>e.alive).length;
+  const pct = Math.min(100, Math.round((caught / Math.max(1,total)) * 100));
   $('hudProgressFill').style.width = pct + '%';
 }
 function updateDashBtn(nowMs){
@@ -2135,22 +2149,23 @@ function decideEnemyMove(e, nowMs){
     return choices[0];
   }
   const skill = AI_SKILL[GAME.diff] || 0.6;
-  // pick / refresh a pickup target to race for
-  let target = e.target;
-  if (!target || (e.tx === target.x && e.ty === target.y) || !pickupExistsAt(target) || rand(100) < 3){
-    target = nearestPickup(e);
-    e.target = target;
+  // ALERT / AWARE: move toward Moses (alert hunts fast; aware investigates)
+  if (e.alert || e.aware){
+    let best = null, bs = 1e9;
+    for (const o of choices){
+      const d = manhattan(o, p) + Math.random() * (1 - skill) * 3;   // weaker AI is sloppier
+      if (d < bs){ bs = d; best = o; }
+    }
+    return best || choices[0];
   }
-  let best = null, bestScore = -1e9;
+  // PATROL: wander the court toward a roaming target (unaware of Moses)
+  if (!e.target || (e.tx === e.target.x && e.ty === e.target.y) || rand(100) < 4){
+    e.target = nearestPickup(e) || { x:e.homeX, y:e.homeY };
+  }
+  let best = null, bs = 1e9;
   for (const o of choices){
-    let s = 0;
-    if (target) s -= manhattan(o, target);            // head for the staff of light
-    else s -= manhattan(o, { x:e.homeX, y:e.homeY });  // otherwise drift home
-    const dp = manhattan(o, p);
-    if (dp <= 1) s -= 16 * (0.4 + skill);              // don't get swallowed
-    else s += Math.min(dp, 4) * 0.7 * skill;
-    s += Math.random() * (1 + (1 - skill) * 4);        // weaker AI wanders more
-    if (s > bestScore){ bestScore = s; best = o; }
+    const d = manhattan(o, e.target) + Math.random() * 3;
+    if (d < bs){ bs = d; best = o; }
   }
   return best || choices[0];
 }
@@ -2249,9 +2264,6 @@ function addBricks(n){
   updateBrickWall();
   pulseQuota();
   updateHud();
-  if (GAME.brickCount >= GAME.brickQuota){
-    endLevel(true);
-  }
 }
 function tileToScreenPx(tx, ty){
   const r = canvas.getBoundingClientRect();
@@ -2288,12 +2300,10 @@ function absorbStaff(e){
     spawnPopup('CHIEF FALLEN! +200', 'golden', { x:(e.tx+0.5)*TILE, y:(e.ty+0.5)*TILE });
     play('success');
   }
-  brickFly(screenPt.x, screenPt.y, bricksFromStaff + bonus);
+  spawnPopup('SWALLOWED!', 'bonus', { x:(e.tx+0.5)*TILE, y:(e.ty+0.5)*TILE });
+  e.trail = [];                                   // its beam winks out — one down, for good
   GAME.pharaohMood = 'frown';
   GAME.pharaohMoodUntilMs = now + 2000;
-  // v0.5: magicians return to keep racing (competitive, not one-and-done)
-  const rd = ({ easy:3800, medium:3000, hard:2300 })[GAME.diff] || 3000;
-  e.respawnAtMs = now + rd;
 }
 function pickUpItem(pk){
   const kindCfg = PICKUP_KINDS[pk.kind];
@@ -2489,6 +2499,24 @@ function playerHitEnemyBeam(nowMs){
   toast('A magician\'s beam caught you! Back to the start.');
   updateHud();
 }
+// Stealth: an alert magician catches Moses — whisk him to the nearest shadow.
+function mosesCaught(nowMs){
+  play('warn');
+  GAME.trail = [];
+  const P = GAME.player;
+  let dest = GAME.playerHome || { x:P.tx, y:P.ty }, bd = 1e9;
+  for (const hs of GAME.hideSpots){ const d = Math.abs(hs.x-P.tx) + Math.abs(hs.y-P.ty); if (d < bd){ bd = d; dest = hs; } }
+  P.tx = dest.x; P.ty = dest.y; P.fx = dest.x; P.fy = dest.y; P.dx = 0; P.dy = 0; P.lerpMs = nowMs;
+  GAME.invulnUntilMs = nowMs + 1500;                 // brief mercy shield
+  GAME.timeLeft = Math.max(1, GAME.timeLeft - 5);    // costs a few seconds
+  cameraShake(7, 300);
+  GAME.cam.x = (P.fx+0.5)*TILE - VIEW_W/2; GAME.cam.y = (P.fy+0.5)*TILE - VIEW_H/2;
+  for (const e of GAME.enemies){ e.alertUntil = 0; e.alert = false; }   // magicians lose him
+  GAME.pharaohMood = 'glare'; GAME.pharaohMoodUntilMs = nowMs + 1600;
+  spawnParticles((P.fx+0.5)*TILE, (P.fy+0.5)*TILE, '#ff7a5a', 12);
+  toast('Caught! Whisked to the shadows — sneak again.');
+  updateHud();
+}
 function shoveEnemy(e){
   const dx = e.tx - GAME.player.tx, dy = e.ty - GAME.player.ty;
   const nx = e.tx + (dx > 0 ? 1 : dx < 0 ? -1 : 0), ny = e.ty + (dy > 0 ? 1 : dy < 0 ? -1 : 0);
@@ -2531,10 +2559,29 @@ function gameTick(nowMs){
 
   const eBase = Math.round(baseInterval * diffCfg.enemySpeedMul);
   const ETRAIL_MS = 780;
+  // stealth: is Moses hidden? which magicians can see him and give chase?
+  GAME.hidden = false;
+  for (const hs of GAME.hideSpots){ if (hs.x === GAME.player.tx && hs.y === GAME.player.ty){ GAME.hidden = true; break; } }
+  const SIGHT = ({ easy:4, medium:5, hard:6 })[GAME.diff] || 5;
+  const REACT = ({ easy:1100, medium:850, hard:600 })[GAME.diff] || 850;  // "?" window before it turns dangerous
+  const canBeSeen = !GAME.hidden && nowMs >= GAME.invulnUntilMs;
   for (const e of GAME.enemies){
-    if (!e.alive){ if (nowMs >= e.respawnAtMs) reviveEnemy(e, nowMs); continue; }
-    let interval = e.panicked ? ENEMY_FLEE_MS : eBase;
-    if (e.isChief) interval = Math.round(eBase * 0.9);
+    if (!e.alive){ continue; }
+    const dist = Math.abs(e.tx - GAME.player.tx) + Math.abs(e.ty - GAME.player.ty);
+    const sees = canBeSeen && dist <= SIGHT;
+    if (sees){
+      if (!e.seeing){ e.seeing = true; e.noticeStart = nowMs; }  // first glimpse -> "?"
+      e.seeUntil = nowMs + 250;
+    } else if (nowMs >= e.seeUntil){
+      e.seeing = false; e.noticeStart = 0;                        // lost him -> calm
+    }
+    e.alert = e.seeing && (nowMs - e.noticeStart >= REACT);       // "!" fully alert & dangerous
+    e.aware = e.seeing && !e.alert;                               // "?" investigating (still swallow-able)
+  }
+  for (const e of GAME.enemies){
+    if (!e.alive) continue;
+    let interval = e.panicked ? ENEMY_FLEE_MS : (e.alert ? eBase : (e.aware ? Math.round(eBase * 1.1) : Math.round(eBase * 1.3)));
+    if (e.isChief) interval = Math.round(interval * 0.9);
     if (nowMs < e.slowUntilMs) interval = Math.round(interval * 1.9);
     if (nowMs - e.lastMoveMs >= interval){
       e.lastMoveMs = nowMs;
@@ -2550,33 +2597,19 @@ function gameTick(nowMs){
     e.fy = e.fy + (e.ty - e.fy) * 0.28;
   }
 
-  // ---- Fair-duel beam collisions — the "swallowing" of Exodus 7:12 ----
-  // Moses swallows a magician whose staff shares his cell OR touches his beam.
-  const pBeam = {};
-  for (let k = 0; k < GAME.trail.length; k++){ pBeam[GAME.trail[k].x + ',' + GAME.trail[k].y] = 1; }
+  // ---- Stealth swallow (Ex 7:12): eat the unaware, dodge the alert ----
   for (const e of GAME.enemies){
     if (!e.alive) continue;
-    const sameCell = (e.tx === GAME.player.tx && e.ty === GAME.player.ty);
-    if (sameCell || pBeam[e.tx + ',' + e.ty]){ absorbStaff(e); continue; }
-    if (STAFF.upgrades.trail && !e.panicked){
-      for (let k = GAME.trail.length - 1; k >= 0; k--){
-        if (Math.abs(GAME.trail[k].x - e.tx) + Math.abs(GAME.trail[k].y - e.ty) === 1){ e.slowUntilMs = Math.max(e.slowUntilMs, nowMs + 700); break; }
-      }
-    }
-    if (STAFF.upgrades.bounce && (Math.abs(e.tx - GAME.player.tx) + Math.abs(e.ty - GAME.player.ty)) === 1){ shoveEnemy(e); }
-  }
-  // Moses running into a magician's beam -> gentle setback (unless mercy-shielded)
-  if (nowMs >= GAME.invulnUntilMs){
-    for (const e of GAME.enemies){
-      if (!e.alive) continue;
-      let hit = false;
-      for (let k = e.trail.length - 1; k >= 0; k--){
-        if (e.trail[k].x === GAME.player.tx && e.trail[k].y === GAME.player.ty){ hit = true; break; }
-      }
-      if (hit){ playerHitEnemyBeam(nowMs); break; }
+    if (e.tx === GAME.player.tx && e.ty === GAME.player.ty){
+      // an ALERT magician (and Moses not mercy-shielded / not blazing) catches Moses
+      if (e.alert && !e.panicked && nowMs >= GAME.invulnUntilMs){ mosesCaught(nowMs); break; }
+      absorbStaff(e);
+      if (GAME.enemies.every(m => !m.alive)){ endLevel(true); break; }
+    } else if (STAFF.upgrades.bounce && (Math.abs(e.tx - GAME.player.tx) + Math.abs(e.ty - GAME.player.ty)) === 1 && !e.alert){
+      shoveEnemy(e);
     }
   }
-  // pickups — player collects; competing magicians steal
+  // pickups — Moses collects; a patrolling magician may snatch one
   for (let i = GAME.pickups.length - 1; i >= 0; i--){
     const pk = GAME.pickups[i];
     if (pk.tx === GAME.player.tx && pk.ty === GAME.player.ty){ pickUpItem(pk); continue; }
@@ -2587,11 +2620,6 @@ function gameTick(nowMs){
     }
   }
 
-  const passiveInterval = (nowMs < GAME.windBoostUntilMs) ? Math.floor(PASSIVE_BRICK_BASE_MS / 3) : PASSIVE_BRICK_BASE_MS;
-  if (nowMs - GAME.lastPassiveBrickMs >= passiveInterval){
-    GAME.lastPassiveBrickMs = nowMs;
-    if (GAME.straw > 0){ GAME.straw = Math.max(0, GAME.straw - 1); addBricks(1); }
-  }
   maybeSpawnEvent(nowMs);
   maybeRespawnFlame(nowMs);
   maybeFireBlessing(nowMs);
@@ -2668,11 +2696,11 @@ function endLevel(won){
     }
     $('winName').textContent = nameOrFallback();
     const lv = LEVELS[GAME.levelIdx];
-    $('winTitle').textContent = lv.id === 3 ? 'Chapter 1 - Final Wall!' : 'The wall is complete!';
+    $('winTitle').textContent = lv.id === 3 ? 'The magicians are undone!' : 'Every staff swallowed!';
     $('winVerse').innerHTML = '"' + lv.verse.replace(/^"|"$/g, '') + '"<span class="ref">— ' + lv.ref + ' (NIV)</span>';
     if (GAME.levelIdx === LEVELS.length - 1){
       $('winNextBtn').textContent = 'See Chapter Result';
-      $('winMotivate').textContent = 'You faced all three magicians. The wall is built.';
+      $('winMotivate').textContent = 'Your staff has swallowed them all — the LORD\'s power is shown.';
     } else {
       $('winNextBtn').textContent = 'Next Level →';
       $('winMotivate').textContent = 'Level ' + (LEVELS[GAME.levelIdx+1].id) + ' — ' + LEVELS[GAME.levelIdx+1].name + ' awaits.';
@@ -2890,6 +2918,16 @@ function render(nowMs){
       if (isWall(x, y)) drawPillar(x, y, x*TILE, y*TILE);
     }
   }
+  // 3.5) hiding shadows — safe alcoves where Moses vanishes from sight
+  for (const hs of GAME.hideSpots){
+    const cx = (hs.x+0.5)*TILE, cy = (hs.y+0.5)*TILE;
+    if (cx < _vx0-TILE || cx > _vx1+TILE || cy < _vy0-TILE || cy > _vy1+TILE) continue;
+    const sg = ctx.createRadialGradient(cx, cy, 2, cx, cy, TILE*0.64);
+    sg.addColorStop(0, 'rgba(8,4,16,0.68)'); sg.addColorStop(0.7,'rgba(8,4,16,0.42)'); sg.addColorStop(1,'rgba(8,4,16,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, TILE*0.64, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(130,160,255,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, TILE*0.34, 0, Math.PI*2); ctx.stroke();
+  }
   // 4) beams of light — magicians first, Moses on top
   for (const e of GAME.enemies){
     if (!e.alive) continue;
@@ -2953,6 +2991,14 @@ function render(nowMs){
     drawStaffToken(ex, ey + bob, staffAngle(e.dx, e.dy), { core:e.color, glow:e.color }, { dark:true, big:e.isChief });
     ctx.globalAlpha = 1;
     ctx.restore();
+    if (!e.panicked && (e.alert || e.aware)){   // "?" investigating (safe) → "!" chasing (danger)
+      ctx.save();
+      ctx.globalAlpha = 0.72 + 0.28*Math.sin(nowMs/90);
+      ctx.fillStyle = e.alert ? '#ff4a3a' : '#ffd23a';
+      ctx.font = 'bold ' + Math.round(TILE*0.52) + 'px Georgia'; ctx.textAlign = 'center';
+      ctx.fillText(e.alert ? '!' : '?', ex, ey - TILE*0.62 + bob);
+      ctx.restore();
+    }
     if (e.isChief){
       ctx.fillStyle = '#ffd976';
       ctx.beginPath();
@@ -2971,6 +3017,7 @@ function render(nowMs){
   const moseBob = (GAME.player.dx === 0 && GAME.player.dy === 0) ? Math.sin(nowMs/600) * 1.4 : 0;
   ctx.save();
   if (invuln) ctx.globalAlpha = 0.55 + 0.45*Math.sin(nowMs/80);
+  else if (GAME.hidden) ctx.globalAlpha = 0.42;                 // dimmed while hidden in shadow
   drawStaffToken(ppx, ppy + moseBob, staffAngle(GAME.player.dx, GAME.player.dy), staffColor(), { big:invuln });
   ctx.globalAlpha = 1;
   ctx.restore();
