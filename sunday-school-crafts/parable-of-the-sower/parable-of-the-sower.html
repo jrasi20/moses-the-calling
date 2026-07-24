@@ -1,0 +1,582 @@
+<meta charset="utf-8">
+<title>The Parable of the Sower — Sunday School Craft &amp; Coloring Pack</title>
+<style>
+  /* ============ PRINT SETUP (US Letter) ============ */
+  @page { size: Letter portrait; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e9edf2;
+    font-family: "Century Gothic", "Segoe UI", "Trebuchet MS", Arial, "DejaVu Sans", sans-serif;
+    color: #223;
+  }
+  .page {
+    position: relative;
+    width: 8.5in;
+    height: 11in;
+    background: #fff;
+    margin: 26px auto;
+    padding: 0.5in;
+    overflow: hidden;
+    page-break-after: always;
+    box-shadow: 0 8px 30px rgba(20,40,80,.18);
+  }
+  .page:last-child { page-break-after: auto; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    .screen-only { display: none !important; }
+  }
+
+  /* ============ SHARED TYPE ============ */
+  h1,h2,h3 { margin: 0; font-weight: 800; letter-spacing: .5px; }
+  .kicker { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #2f7fb5; font-weight: 800; }
+  .brandline { font-weight: 800; color: #1b5e86; letter-spacing: 1px; }
+  .pg-title { font-size: 30px; color: #14486b; text-align: center; }
+  .pg-sub { text-align: center; color: #4a6172; font-size: 15px; margin-top: 6px; }
+  .verse { font-style: italic; color: #35566b; }
+  .footer {
+    position: absolute; left: 0.5in; right: 0.5in; bottom: 0.34in;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #8aa0ae; letter-spacing: .3px;
+  }
+  .footer b { color: #2f7fb5; }
+  .cutnote { font-size: 12px; color: #b06a2f; font-weight: 700; letter-spacing: .5px; }
+
+  /* ============ SVG COLORING INK ============ */
+  .ln  { fill: none; stroke: #22303a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .lnf { stroke: #22303a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .lnthin { fill: none; stroke: #22303a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dash { fill: none; stroke: #22303a; stroke-width: 2; stroke-dasharray: 7 7; }
+  .cutline { fill: none; stroke: #b06a2f; stroke-width: 2; stroke-dasharray: 9 6; }
+  .dot { fill: #22303a; }
+
+  /* Fills default to white (=> black & white coloring page).
+     A .colored ancestor overrides the CSS variables => full color. */
+  .colored {
+    --sky:#cdeefb; --sun:#ffd23f; --ray:#ffb02e; --cloud:#ffffff;
+    --robe:#7cabe0; --robe2:#5b8ec9; --skin:#f6cba0; --scarf:#e5573a; --sash:#e9b949;
+    --pouch:#c58c52; --seed:#c9a24a;
+    --path:#d8c7a6; --rocky:#e7ddc9; --thorn-g:#cfe3b0; --good:#bfe39a;
+    --rock:#b9b3a6; --wither:#c7a36a; --thorn:#6b8f3d; --stem:#8bbf4d; --grain:#f0c koš59;
+    --grain2:#e8b53c; --leaf:#7db648; --plant:#84c24a; --heart:#ef6f8e; --banner:#ffffff;
+  }
+  /* (the stray token above is corrected below via explicit safe map) */
+  .colored {
+    --grain:#f0c659;
+  }
+
+  /* screen helper */
+  .screen-only { }
+  .hub {
+    max-width: 8.5in; margin: 0 auto 8px; padding: 18px 22px; color:#31586e;
+    font-family: inherit;
+  }
+  .hub .btn {
+    display:inline-block; background:#2f7fb5; color:#fff; text-decoration:none;
+    padding:10px 18px; border-radius:10px; font-weight:800; letter-spacing:.5px;
+  }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .toc a { font-size:13px; background:#eaf3f9; color:#1b5e86; padding:6px 10px; border-radius:8px; text-decoration:none; }
+</style>
+
+<!-- ================= SCREEN HUB (hidden in print) ================= -->
+<div class="hub screen-only">
+  <div class="kicker">Bible Explorer Kids · Sunday School Craft Pack</div>
+  <h1 style="font-size:26px;color:#14486b;margin:6px 0;">The Parable of the Sower</h1>
+  <p style="margin:.2em 0;color:#4a6172;">9 print-ready US-Letter pages: coloring + full-color reference + a cut-and-glue craft + memory verse + heart reflection.
+  Use your browser's <b>Print → Save as PDF</b> (Letter, Background graphics ON) to make the Etsy file — or just open the pre-rendered PDF next to this file.</p>
+  <div class="toc">
+    <a href="#p1">1 · Cover</a><a href="#p2">2 · Teacher guide</a><a href="#p3">3 · Color the 4 soils (B&amp;W)</a>
+    <a href="#p4">4 · Color reference</a><a href="#p5">5 · Craft mat</a><a href="#p6">6 · Cut-outs (B&amp;W)</a>
+    <a href="#p7">7 · Cut-outs / stickers (color)</a><a href="#p8">8 · Memory verse</a><a href="#p9">9 · Heart soil</a>
+  </div>
+</div>
+
+<!-- ================= REUSABLE ART LIBRARY ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- SUN -->
+    <symbol id="sun" viewBox="0 0 120 120">
+      <g class="lnf">
+        <line class="ln" x1="60" y1="6"  x2="60" y2="24"/>
+        <line class="ln" x1="60" y1="96" x2="60" y2="114"/>
+        <line class="ln" x1="6"  y1="60" x2="24" y2="60"/>
+        <line class="ln" x1="96" y1="60" x2="114" y2="60"/>
+        <line class="ln" x1="21" y1="21" x2="34" y2="34"/>
+        <line class="ln" x1="99" y1="21" x2="86" y2="34"/>
+        <line class="ln" x1="21" y1="99" x2="34" y2="86"/>
+        <line class="ln" x1="99" y1="99" x2="86" y2="86"/>
+      </g>
+      <circle cx="60" cy="60" r="30" fill="var(--sun,#fff)" class="lnf"/>
+      <circle cx="51" cy="55" r="3" class="dot"/>
+      <circle cx="69" cy="55" r="3" class="dot"/>
+      <path d="M50 68 Q60 78 70 68" class="lnthin"/>
+    </symbol>
+
+    <!-- CLOUD -->
+    <symbol id="cloud" viewBox="0 0 160 80">
+      <path d="M24 66 Q4 66 8 48 Q10 32 30 36 Q34 14 60 18 Q76 4 96 20
+               Q124 12 128 38 Q152 36 150 56 Q150 66 132 66 Z"
+            fill="var(--cloud,#fff)" class="lnf"/>
+    </symbol>
+
+    <!-- BIRD (gull) -->
+    <symbol id="bird" viewBox="0 0 100 46">
+      <path d="M6 34 Q26 6 50 30 Q74 6 94 34" class="ln"/>
+    </symbol>
+
+    <!-- SEED -->
+    <symbol id="seed" viewBox="0 0 40 52">
+      <path d="M20 4 C34 16 34 40 20 48 C6 40 6 16 20 4 Z" fill="var(--seed,#fff)" class="lnf"/>
+      <path d="M20 12 L20 42" class="lnthin"/>
+    </symbol>
+
+    <!-- ROCK cluster -->
+    <symbol id="rocks" viewBox="0 0 140 90">
+      <path d="M8 84 Q4 58 30 54 Q34 34 60 44 Q72 30 92 46 Q120 44 122 68 Q136 70 132 84 Z"
+            fill="var(--rocky,#fff)" class="lnf"/>
+      <path d="M40 84 Q60 58 84 84" class="lnthin"/>
+      <path d="M92 64 Q100 56 110 64" class="lnthin"/>
+    </symbol>
+
+    <!-- WITHERED sprout -->
+    <symbol id="wither" viewBox="0 0 80 110">
+      <path d="M40 104 L40 46" class="ln"/>
+      <path d="M40 60 C22 58 14 44 12 34 C26 40 34 48 40 60" fill="var(--wither,#fff)" class="lnf"/>
+      <path d="M40 74 C58 76 68 66 72 56 C56 58 46 64 40 74" fill="var(--wither,#fff)" class="lnf"/>
+      <path d="M30 104 Q40 96 50 104" class="lnthin"/>
+    </symbol>
+
+    <!-- THORN bush -->
+    <symbol id="thorn" viewBox="0 0 150 130">
+      <path d="M20 122 C10 96 22 84 30 72 M30 72 L18 66 M30 72 L40 60 M30 72 L20 78" class="ln"/>
+      <path d="M70 124 C60 92 78 70 96 56 M96 56 L82 52 M96 56 L106 42 M96 56 L86 62 M84 80 L72 74 M84 80 L96 70"
+            class="ln"/>
+      <path d="M120 122 C118 98 108 84 100 74 M100 74 L112 70 M100 74 L92 62" class="ln"/>
+      <path d="M96 40 q10 -12 22 -6 q-4 12 -18 12 z" fill="var(--thorn-g,#fff)" class="lnf"/>
+      <circle cx="60" cy="60" r="6" fill="var(--seed,#fff)" class="lnf"/>
+      <circle cx="112" cy="86" r="6" fill="var(--seed,#fff)" class="lnf"/>
+    </symbol>
+
+    <!-- WHEAT stalk -->
+    <symbol id="wheat" viewBox="0 0 70 150">
+      <path d="M35 148 L35 46" class="ln"/>
+      <g fill="var(--grain,#fff)" class="lnf">
+        <ellipse cx="35" cy="20" rx="8"  ry="13"/>
+        <ellipse cx="23" cy="34" rx="7"  ry="11"/>
+        <ellipse cx="47" cy="34" rx="7"  ry="11"/>
+        <ellipse cx="24" cy="52" rx="7"  ry="11"/>
+        <ellipse cx="46" cy="52" rx="7"  ry="11"/>
+      </g>
+      <path d="M35 6 L35 -1" class="ln"/>
+      <path d="M35 84 C14 82 6 66 4 54 C22 58 30 68 35 84" fill="var(--leaf,#fff)" class="lnf"/>
+      <path d="M35 104 C56 102 64 86 66 74 C48 78 40 88 35 104" fill="var(--leaf,#fff)" class="lnf"/>
+    </symbol>
+
+    <!-- HEALTHY plant -->
+    <symbol id="plant" viewBox="0 0 90 120">
+      <path d="M45 116 L45 44" class="ln"/>
+      <path d="M45 58 C22 56 12 40 10 28 C30 32 40 44 45 58" fill="var(--plant,#fff)" class="lnf"/>
+      <path d="M45 74 C68 72 78 56 80 44 C60 48 50 60 45 74" fill="var(--plant,#fff)" class="lnf"/>
+      <circle cx="45" cy="30" r="12" fill="var(--grain,#fff)" class="lnf"/>
+      <path d="M32 116 Q45 106 58 116" class="lnthin"/>
+    </symbol>
+
+    <!-- HEART -->
+    <symbol id="heart" viewBox="0 0 120 110">
+      <path d="M60 100 C10 66 8 30 34 22 C50 17 60 32 60 40 C60 32 70 17 86 22 C112 30 110 66 60 100 Z"
+            fill="var(--heart,#fff)" class="lnf"/>
+    </symbol>
+
+    <!-- SOWER -->
+    <symbol id="sower" viewBox="0 0 200 260">
+      <!-- robe -->
+      <path d="M76 96 C60 142 56 200 52 238 L148 238 C144 200 140 148 124 96 Z"
+            fill="var(--robe,#fff)" class="lnf"/>
+      <!-- sash / belt -->
+      <path d="M60 150 Q100 162 140 150" class="ln"/>
+      <path d="M60 150 Q100 158 140 150 L140 160 Q100 168 60 160 Z" fill="var(--sash,#fff)" class="lnf"/>
+      <!-- hem folds -->
+      <path d="M74 238 Q100 226 126 238" class="lnthin"/>
+      <path d="M96 238 L96 214 M112 238 L114 216" class="lnthin"/>
+      <!-- left arm to pouch -->
+      <path d="M82 100 C68 116 70 138 88 150 L100 140 C86 130 84 116 96 102 Z"
+            fill="var(--robe,#fff)" class="lnf"/>
+      <!-- seed pouch -->
+      <path d="M84 150 q-8 6 -6 26 q3 16 22 16 q19 0 22 -16 q2 -20 -6 -26 z"
+            fill="var(--pouch,#fff)" class="lnf"/>
+      <path d="M84 150 q16 8 32 0" class="lnthin"/>
+      <!-- right arm raised, scattering -->
+      <path d="M120 98 C150 92 170 78 184 62 L192 72 C178 90 158 104 128 112 Z"
+            fill="var(--robe,#fff)" class="lnf"/>
+      <circle cx="188" cy="60" r="9" fill="var(--skin,#fff)" class="lnf"/>
+      <!-- head -->
+      <circle cx="100" cy="58" r="26" fill="var(--skin,#fff)" class="lnf"/>
+      <!-- scarf -->
+      <path d="M72 52 C72 26 128 26 128 52 C126 40 116 34 100 34 C84 34 74 40 72 52 Z"
+            fill="var(--scarf,#fff)" class="lnf"/>
+      <path d="M74 46 Q100 38 126 46" class="lnthin"/>
+      <path d="M74 54 C66 74 72 92 82 100" class="ln"/>
+      <path d="M126 54 C136 72 130 90 122 98" class="ln"/>
+      <!-- face -->
+      <circle cx="92" cy="58" r="2.6" class="dot"/>
+      <circle cx="108" cy="58" r="2.6" class="dot"/>
+      <path d="M90 68 Q100 76 110 68" class="lnthin"/>
+    </symbol>
+
+    <!-- ============ THE FULL 4-SOILS SCENE ============ -->
+    <symbol id="scene" viewBox="0 0 720 720">
+      <!-- frame -->
+      <rect x="6" y="6" width="708" height="708" rx="18" fill="#fff" class="lnf"/>
+      <!-- sky -->
+      <path d="M12 300 L12 24 Q12 12 24 12 L696 12 Q708 12 708 24 L708 300 Z" fill="var(--sky,#fff)"/>
+      <use href="#sun" x="556" y="30" width="130" height="130"/>
+      <use href="#cloud" x="70" y="46" width="150" height="72"/>
+      <use href="#cloud" x="330" y="150" width="120" height="60"/>
+      <use href="#bird" x="360" y="70" width="70" height="32"/>
+      <use href="#bird" x="430" y="96" width="56" height="26"/>
+      <use href="#bird" x="300" y="118" width="48" height="22"/>
+      <!-- sower on the left, scattering to the right -->
+      <use href="#sower" x="26" y="70" width="215" height="279"/>
+      <!-- flying seeds arc from his hand -->
+      <g class="dot">
+        <circle cx="250" cy="132" r="5"/><circle cx="286" cy="120" r="5"/>
+        <circle cx="322" cy="126" r="5"/><circle cx="360" cy="146" r="5"/>
+        <circle cx="404" cy="150" r="5"/><circle cx="452" cy="140" r="5"/>
+      </g>
+      <!-- ground base line -->
+      <line x1="12" y1="300" x2="708" y2="300" class="ln"/>
+
+      <!-- ground zones (x: 12,186,360,534,708) -->
+      <rect x="12"  y="300" width="174" height="408" fill="var(--path,#fff)"/>
+      <rect x="186" y="300" width="174" height="408" fill="var(--rocky,#fff)"/>
+      <rect x="360" y="300" width="174" height="408" fill="var(--thorn-g,#fff)"/>
+      <rect x="534" y="300" width="174" height="408" fill="var(--good,#fff)"/>
+      <line x1="186" y1="300" x2="186" y2="708" class="dash"/>
+      <line x1="360" y1="300" x2="360" y2="708" class="dash"/>
+      <line x1="534" y1="300" x2="534" y2="708" class="dash"/>
+
+      <!-- ZONE 1: the path (hard) -->
+      <path d="M28 360 Q99 348 170 360 M24 392 Q99 380 174 392" class="lnthin"/>
+      <use href="#bird" x="40"  y="410" width="60" height="28"/>
+      <use href="#bird" x="104" y="440" width="54" height="25"/>
+      <g class="dot"><circle cx="60" cy="470" r="5"/><circle cx="120" cy="486" r="5"/><circle cx="90" cy="500" r="5"/></g>
+
+      <!-- ZONE 2: rocky -->
+      <use href="#rocks"  x="196" y="470" width="150" height="96"/>
+      <use href="#rocks"  x="210" y="360" width="120" height="78"/>
+      <use href="#wither" x="270" y="382" width="70"  height="96"/>
+
+      <!-- ZONE 3: thorns -->
+      <use href="#thorn" x="372" y="384" width="150" height="130"/>
+      <use href="#thorn" x="452" y="470" width="86"  height="76"/>
+
+      <!-- ZONE 4: good soil -->
+      <use href="#wheat" x="548" y="352" width="60"  height="128"/>
+      <use href="#wheat" x="600" y="336" width="64"  height="136"/>
+      <use href="#wheat" x="652" y="356" width="56"  height="120"/>
+      <use href="#plant" x="556" y="452" width="80"  height="106"/>
+      <path d="M542 560 Q625 548 706 560" class="lnthin"/>
+
+      <!-- number/label banners -->
+      <g>
+        <rect x="26"  y="648" width="146" height="46" rx="10" fill="var(--banner,#fff)" class="lnf"/>
+        <rect x="200" y="648" width="146" height="46" rx="10" fill="var(--banner,#fff)" class="lnf"/>
+        <rect x="374" y="648" width="146" height="46" rx="10" fill="var(--banner,#fff)" class="lnf"/>
+        <rect x="548" y="648" width="146" height="46" rx="10" fill="var(--banner,#fff)" class="lnf"/>
+      </g>
+      <g font-family="inherit" font-weight="800" fill="#22303a" text-anchor="middle">
+        <circle cx="52"  cy="671" r="15" fill="var(--scarf,#fff)" class="lnf"/><text x="52"  y="677" font-size="19">1</text>
+        <circle cx="226" cy="671" r="15" fill="var(--rock,#fff)"  class="lnf"/><text x="226" y="677" font-size="19">2</text>
+        <circle cx="400" cy="671" r="15" fill="var(--thorn,#fff)" class="lnf"/><text x="400" y="677" font-size="19">3</text>
+        <circle cx="574" cy="671" r="15" fill="var(--grain,#fff)" class="lnf"/><text x="574" y="677" font-size="19">4</text>
+        <text x="110" y="677" font-size="17">THE PATH</text>
+        <text x="288" y="677" font-size="17">ROCKY</text>
+        <text x="462" y="677" font-size="17">THORNS</text>
+        <text x="632" y="677" font-size="16">GOOD SOIL</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ==================================================================
+     PAGE 1 · COVER
+=================================================================== -->
+<section class="page" id="p1">
+  <div style="text-align:center;">
+    <div class="kicker" style="margin-top:10px;">Bible Explorer Kids</div>
+    <h1 style="font-size:20px;color:#8aa0ae;font-weight:800;letter-spacing:2px;margin-top:6px;">SUNDAY&nbsp;SCHOOL&nbsp;CRAFT&nbsp;&amp;&nbsp;COLORING&nbsp;PACK</h1>
+  </div>
+
+  <h1 style="text-align:center;font-size:52px;color:#14486b;line-height:1.05;margin-top:14px;">The Parable<br>of the Sower</h1>
+  <p class="verse" style="text-align:center;font-size:18px;margin-top:10px;">“A farmer went out to sow his seed…” &nbsp;— Luke 8:5</p>
+
+  <div class="colored" style="margin:18px auto 0;width:6.2in;">
+    <svg viewBox="0 0 720 720" width="100%"><use href="#scene"/></svg>
+  </div>
+
+  <div style="position:absolute;left:0.5in;right:0.5in;bottom:0.62in;text-align:center;">
+    <div style="display:inline-block;background:#2f7fb5;color:#fff;font-weight:800;letter-spacing:1px;
+                padding:10px 22px;border-radius:12px;font-size:15px;">
+      9 PAGES · COLOR + BLACK-&amp;-WHITE · CUT-&amp;-GLUE CRAFT · MEMORY VERSE
+    </div>
+  </div>
+  <div class="footer"><span>Ages 3–10 · Print at home</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 2 · TEACHER / PARENT GUIDE
+=================================================================== -->
+<section class="page" id="p2">
+  <div class="kicker">Grown-up guide</div>
+  <h1 class="pg-title" style="text-align:left;margin-top:4px;">How to use this pack</h1>
+  <p class="pg-sub" style="text-align:left;margin-top:8px;max-width:6.6in;">
+    Luke 8:4–15 (also Matthew 13, Mark 4). Jesus told a story about a farmer scattering seed on four kinds
+    of ground. The seed is God’s word — the soils are four kinds of hearts that hear it.
+  </p>
+
+  <div style="display:flex;gap:26px;margin-top:16px;">
+    <div style="flex:1;">
+      <h3 style="color:#2f7fb5;font-size:18px;">What’s inside</h3>
+      <ul style="line-height:1.8;color:#33505f;font-size:15px;padding-left:18px;margin-top:8px;">
+        <li><b>Color the Four Soils</b> — big coloring scene (p.3)</li>
+        <li><b>Full-color reference</b> — poster / answer key (p.4)</li>
+        <li><b>Cut-&amp;-Glue Craft Mat</b> — sort the results (p.5)</li>
+        <li><b>Cut-out pieces</b> — black-&amp;-white (p.6)</li>
+        <li><b>Color pieces / stickers</b> (p.7)</li>
+        <li><b>Memory verse</b> mini-poster (p.8)</li>
+        <li><b>“What kind of soil is my heart?”</b> reflection (p.9)</li>
+      </ul>
+      <h3 style="color:#2f7fb5;font-size:18px;margin-top:14px;">You’ll need</h3>
+      <p style="color:#33505f;font-size:15px;line-height:1.7;">Crayons or markers · scissors · glue stick.
+      Optional: print p.7 on sticker paper for peel-&amp;-stick fun.</p>
+    </div>
+
+    <div style="flex:1;">
+      <h3 style="color:#2f7fb5;font-size:18px;">The four soils explained</h3>
+      <div style="line-height:1.55;color:#33505f;font-size:14px;margin-top:8px;">
+        <p><b>1 · The Path</b> — the seed can’t sink in and birds eat it. A heart too hard to receive the word. <i>(v.12)</i></p>
+        <p><b>2 · Rocky Ground</b> — springs up fast but has no roots and withers. Joy without depth; falls away when trouble comes. <i>(v.13)</i></p>
+        <p><b>3 · Thorns</b> — worries, riches and pleasures grow up and choke it. <i>(v.14)</i></p>
+        <p><b>4 · Good Soil</b> — hears, keeps, and by persevering produces a crop. <i>(v.15)</i></p>
+      </div>
+      <div style="margin-top:14px;background:#eaf3f9;border-radius:12px;padding:12px 14px;color:#1b5e86;font-size:14px;">
+        <b>Big idea for kids:</b> “What kind of soil is <i>my</i> heart? I want to be good soil that hears God and grows fruit!”
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;">
+    <h3 style="color:#2f7fb5;font-size:18px;">Craft steps (10–15 min)</h3>
+    <ol style="line-height:1.8;color:#33505f;font-size:15px;padding-left:20px;margin-top:6px;">
+      <li>Read Luke 8:4–8, then verses 11–15 together.</li>
+      <li>Color the big scene (p.3). Use p.4 to check the colors.</li>
+      <li>Cut out the pieces on p.6 or p.7.</li>
+      <li>Glue each piece into the matching box on the Craft Mat (p.5) — birds on the path, rocks &amp; withered
+          sprout on rocky ground, thorns on the thorns, and tall wheat on the good soil.</li>
+      <li>Finish with the memory verse (p.8) and the heart page (p.9). Pray together.</li>
+    </ol>
+  </div>
+
+  <div class="footer"><span>Luke 8:4–15 · Matthew 13 · Mark 4</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 3 · COLOR THE FOUR SOILS  (Black & White)
+=================================================================== -->
+<section class="page" id="p3">
+  <h1 class="pg-title">Color the Four Soils</h1>
+  <p class="pg-sub">The farmer scatters the seed. Color each kind of ground — what grew there?</p>
+  <div style="margin:12px auto 0;width:7.4in;">
+    <svg viewBox="0 0 720 720" width="100%"><use href="#scene"/></svg>
+  </div>
+  <div class="footer"><span>Luke 8:5–8</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 4 · FULL COLOR REFERENCE
+=================================================================== -->
+<section class="page colored" id="p4">
+  <h1 class="pg-title">The Four Soils · Color Guide</h1>
+  <p class="pg-sub">A finished poster — hang it up, or use it to check your colors.</p>
+  <div style="margin:12px auto 0;width:7.4in;">
+    <svg viewBox="0 0 720 720" width="100%"><use href="#scene"/></svg>
+  </div>
+  <div class="footer"><span>Luke 8:5–8</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 5 · CUT-&-GLUE CRAFT MAT
+=================================================================== -->
+<section class="page" id="p5">
+  <h1 class="pg-title">Cut-&amp;-Glue Craft Mat</h1>
+  <p class="pg-sub">Cut the pieces from page 6 or 7. Glue each one where it belongs!</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:14px;height:8.1in;">
+    <!-- box template -->
+    <div style="border:3px solid #22303a;border-radius:16px;position:relative;padding:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:34px;height:34px;border:3px solid #22303a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">1</span>
+        <span style="font-weight:800;font-size:20px;color:#14486b;">The Path</span>
+      </div>
+      <p style="color:#4a6172;font-size:13px;margin:6px 0 0;">Hard ground — the birds ate the seed. <i>Glue the birds here.</i></p>
+      <div style="position:absolute;inset:64px 14px 14px;border:2px dashed #b06a2f;border-radius:12px;"></div>
+    </div>
+
+    <div style="border:3px solid #22303a;border-radius:16px;position:relative;padding:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:34px;height:34px;border:3px solid #22303a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">2</span>
+        <span style="font-weight:800;font-size:20px;color:#14486b;">Rocky Ground</span>
+      </div>
+      <p style="color:#4a6172;font-size:13px;margin:6px 0 0;">No roots — it dried up. <i>Glue the rocks &amp; withered sprout.</i></p>
+      <div style="position:absolute;inset:64px 14px 14px;border:2px dashed #b06a2f;border-radius:12px;"></div>
+    </div>
+
+    <div style="border:3px solid #22303a;border-radius:16px;position:relative;padding:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:34px;height:34px;border:3px solid #22303a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">3</span>
+        <span style="font-weight:800;font-size:20px;color:#14486b;">Thorns</span>
+      </div>
+      <p style="color:#4a6172;font-size:13px;margin:6px 0 0;">Weeds choked it. <i>Glue the thorn bushes here.</i></p>
+      <div style="position:absolute;inset:64px 14px 14px;border:2px dashed #b06a2f;border-radius:12px;"></div>
+    </div>
+
+    <div style="border:3px solid #22303a;border-radius:16px;position:relative;padding:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:34px;height:34px;border:3px solid #22303a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">4</span>
+        <span style="font-weight:800;font-size:20px;color:#14486b;">Good Soil</span>
+      </div>
+      <p style="color:#4a6172;font-size:13px;margin:6px 0 0;">A big harvest! <i>Glue the tall wheat here.</i></p>
+      <div style="position:absolute;inset:64px 14px 14px;border:2px dashed #b06a2f;border-radius:12px;"></div>
+    </div>
+  </div>
+  <div class="footer"><span class="cutnote">✂ Glue pieces inside the dotted boxes</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 6 · CUT-OUT PIECES (B&W)
+=================================================================== -->
+<section class="page" id="p6">
+  <h1 class="pg-title">Cut-out Pieces</h1>
+  <p class="pg-sub cutnote">✂ Color them, then cut along the dotted lines.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;">
+    <!-- each cell: a dashed cut rect + label + art -->
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 100 46"><use href="#bird" width="100" height="46"/></svg></div><span>Bird</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 100 46"><use href="#bird" width="100" height="46"/></svg></div><span>Bird</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 40 52"><use href="#seed" width="40" height="52"/></svg></div><span>Seeds</span></div>
+
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 140 90"><use href="#rocks" width="140" height="90"/></svg></div><span>Rocks</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 80 110"><use href="#wither" width="80" height="110"/></svg></div><span>Withered sprout</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 150 130"><use href="#thorn" width="150" height="130"/></svg></div><span>Thorn bush</span></div>
+
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 70 150"><use href="#wheat" width="70" height="150"/></svg></div><span>Wheat</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 70 150"><use href="#wheat" width="70" height="150"/></svg></div><span>Wheat</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 90 120"><use href="#plant" width="90" height="120"/></svg></div><span>Good plant</span></div>
+  </div>
+  <div class="footer"><span class="cutnote">✂ Cut out &amp; glue onto the Craft Mat (p.5)</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 7 · COLOR PIECES / STICKERS
+=================================================================== -->
+<section class="page colored" id="p7">
+  <h1 class="pg-title">Ready-to-Use Color Pieces</h1>
+  <p class="pg-sub cutnote">✂ Print on sticker paper for peel-&amp;-stick — or cut &amp; glue.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;">
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 100 46"><use href="#bird" width="100" height="46"/></svg></div><span>Bird</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 100 46"><use href="#bird" width="100" height="46"/></svg></div><span>Bird</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 40 52"><use href="#seed" width="40" height="52"/></svg></div><span>Seeds</span></div>
+
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 140 90"><use href="#rocks" width="140" height="90"/></svg></div><span>Rocks</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 80 110"><use href="#wither" width="80" height="110"/></svg></div><span>Withered sprout</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 150 130"><use href="#thorn" width="150" height="130"/></svg></div><span>Thorn bush</span></div>
+
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 70 150"><use href="#wheat" width="70" height="150"/></svg></div><span>Wheat</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 70 150"><use href="#wheat" width="70" height="150"/></svg></div><span>Wheat</span></div>
+    <div class="cut"><div class="cutbox"><svg viewBox="0 0 90 120"><use href="#plant" width="90" height="120"/></svg></div><span>Good plant</span></div>
+  </div>
+  <div class="footer"><span class="cutnote">✂ Peel or glue onto the Craft Mat (p.5)</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 8 · MEMORY VERSE
+=================================================================== -->
+<section class="page" id="p8">
+  <h1 class="pg-title">Memory Verse</h1>
+  <p class="pg-sub">Color the banner and learn the verse together.</p>
+
+  <div style="margin:26px auto 0;width:6.6in;position:relative;">
+    <svg viewBox="0 0 660 470" width="100%">
+      <!-- decorative wheat corners -->
+      <use href="#wheat" x="20"  y="26"  width="70" height="150"/>
+      <use href="#wheat" x="574" y="26"  width="70" height="150"/>
+      <use href="#wheat" x="20"  y="300" width="70" height="150"/>
+      <use href="#wheat" x="574" y="300" width="70" height="150"/>
+      <!-- scroll banner -->
+      <path d="M110 120 Q90 235 110 350 L550 350 Q570 235 550 120 Z" fill="#fff" class="lnf"/>
+      <path d="M110 120 Q90 235 110 350 M550 120 Q570 235 550 350" class="lnthin"/>
+      <text x="330" y="180" text-anchor="middle" font-family="inherit" font-weight="800" font-size="30" fill="#14486b">Luke 8:15</text>
+      <foreignObject x="140" y="200" width="380" height="140">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:inherit;text-align:center;color:#33505f;font-size:18px;line-height:1.35;font-style:italic;">
+          “The seed on good soil stands for those with a good heart, who hear the word, keep it, and produce a crop.”
+        </div>
+      </foreignObject>
+    </svg>
+  </div>
+
+  <div style="text-align:center;margin-top:14px;background:#eaf3f9;border-radius:14px;padding:14px 18px;max-width:6in;margin-left:auto;margin-right:auto;">
+    <b style="color:#1b5e86;">Say it small:</b>
+    <span style="color:#33505f;">“I want to be <b>good soil</b> — I hear God’s word and grow good fruit!”</span>
+  </div>
+  <div class="footer"><span>Luke 8:15</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ==================================================================
+     PAGE 9 · WHAT KIND OF SOIL IS MY HEART?
+=================================================================== -->
+<section class="page" id="p9">
+  <h1 class="pg-title">What kind of soil is my heart?</h1>
+  <p class="pg-sub">Color the heart that shows how you want to grow — then say the little prayer.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px;">
+    <div class="soilcard"><svg viewBox="0 0 120 110" width="86"><use href="#heart"/></svg>
+      <div><b>Hard path heart</b><p>“Too busy to listen.” I don’t want this one.</p></div></div>
+    <div class="soilcard"><svg viewBox="0 0 120 110" width="86"><use href="#heart"/></svg>
+      <div><b>Rocky heart</b><p>“Excited, but gives up fast.”</p></div></div>
+    <div class="soilcard"><svg viewBox="0 0 120 110" width="86"><use href="#heart"/></svg>
+      <div><b>Thorny heart</b><p>“Too full of worries and wants.”</p></div></div>
+    <div class="soilcard" style="border-color:#2f7fb5;background:#eaf3f9;"><svg viewBox="0 0 120 110" width="86"><use href="#heart"/></svg>
+      <div><b style="color:#1b5e86;">Good soil heart ⭐</b><p>“I hear, I keep, I obey, I grow fruit!”</p></div></div>
+  </div>
+
+  <div style="margin-top:20px;border:3px dashed #2f7fb5;border-radius:16px;padding:16px 20px;">
+    <b style="color:#14486b;font-size:17px;">My prayer</b>
+    <p style="color:#33505f;font-size:16px;line-height:1.6;margin:8px 0 0;">
+      Dear Jesus, make my heart like good soil. Help me to hear Your word, hold on to it,
+      and grow good fruit that makes You happy. Amen.
+    </p>
+    <p style="color:#8aa0ae;font-size:13px;margin-top:12px;">Name: ______________________&nbsp;&nbsp;&nbsp;Date: ____________</p>
+  </div>
+  <div class="footer"><span>Luke 8:15 · “by persevering produce a crop”</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<style>
+  /* cut-out cell styling (used on p6 & p7) */
+  .cut { text-align:center; }
+  .cutbox {
+    border:2px dashed #b06a2f; border-radius:12px; height:1.9in;
+    display:flex; align-items:center; justify-content:center; padding:10px; background:#fff;
+  }
+  .cutbox svg { max-height:100%; max-width:100%; }
+  .cut span { display:block; margin-top:6px; font-weight:700; color:#4a6172; font-size:13px; }
+  /* soil cards on p9 */
+  .soilcard {
+    border:3px solid #22303a; border-radius:16px; padding:12px 14px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .soilcard b { color:#14486b; font-size:17px; }
+  .soilcard p { color:#4a6172; font-size:13px; margin:4px 0 0; }
+</style>
