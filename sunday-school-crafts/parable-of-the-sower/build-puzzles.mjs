@@ -132,7 +132,14 @@ function buildMaze(W,H,cell){
   return {W,H,cell,d,vb:`0 0 ${W*cell} ${H*cell}`};
 }
 
+/* ---------------- GRASS silhouette (page-bottom decoration) ---------------- */
+function grass(W,H,n){ let d='M0 '+H; const step=W/n;
+  for(let i=0;i<n;i++){ const x=i*step, tip=(H-(10+rnd()*30)).toFixed(1);
+    d+=' L'+(x+step*0.12).toFixed(1)+' '+H+' L'+(x+step*0.5).toFixed(1)+' '+tip+' L'+(x+step*0.88).toFixed(1)+' '+H; }
+  return d+' L'+W+' '+H+' Z'; }
+
 const PUZZLES={
+  grass: grass(850,58,64),
   crossword: buildCrossword(ENTRIES),
   wordsearch: buildWordSearch(['SOWER','SEED','SOIL','PATH','ROCKS','THORNS','BIRDS','WHEAT','HEART','ROOTS','HARVEST','WORD','GROW','GOOD','SUN','PLANT'],13),
   maze: buildMaze(11,14,20),

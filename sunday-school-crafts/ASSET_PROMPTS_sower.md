@@ -31,6 +31,14 @@ re-run the LINE-ART variant** so the `color` and `bw` editions match. Filenames 
 | Etsy listing mockups | **4:3** (+ one **1:1** thumbnail) | 2000 × 1500 | styled photo |
 
 ---
+## 🌿 Full-page background decoration (spans every page)
+Right now each page has a warm cream background + a soft **grass strip** along the bottom (vector,
+auto-added). To use *your* opaque background decoration instead, generate:
+- **`page_bg_color.png`** and **`page_bg_bw.png`** — **8.5 × 11 portrait, 2550 × 3300 px**. A very
+  faint, low-contrast full-bleed border/watermark (wheat, seeds, soft grass along the bottom, tiny
+  sprigs in the corners) with a large **clear centre** so activities stay readable. Keep it ~10–15 %
+  opacity feel so text/puzzles sit on top cleanly. Send both and I'll wire it behind every page.
+
 ## Slots by filename → prompt
 **`sower_cover_[ED].png` · `sower_stage_[ED].png` · `sower_coloring_[ED].png`  (4:3)**
 `[STYLE]` A four-zone field, left→right: hard dirt **path** with two birds, pale **rocky** ground,

@@ -40,8 +40,12 @@
     --plant:#84c24a; --heart:#ef6f8e;
     --band1:#4b7bd6; --band1tx:#ffe08a; --band2:#6ea63e; --band2tx:#ffffff;
     --accent:#2f7fb5; --panel:#eaf3f9; --badge:#ffd23f; --star:#ffd23f;
-    --frame:#6ea63e; --titlecol:#5a4126; --subcol:#6ea63e; --rib:#eef4e2;
+    --frame:#6ea63e; --titlecol:#5a4126; --subcol:#6ea63e; --rib:#eef4e2; --grass:#cfe6a3;
   }
+  .ed-color .page{ background:#fffdf6; }
+  .pagedeco{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .pagedeco .grass{ position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; opacity:.55; }
+  .page > *:not(.pagedeco){ position:relative; z-index:1; }
 
   /* ---- coloring ink ---- */
   .ln{ fill:none; stroke:#22303a; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
@@ -250,6 +254,16 @@
     <path d="M50 20 L50 72" class="ln"/>
     <path d="M46 30 L54 30 M50 26 L50 34" stroke="var(--scarf,#22303a)" stroke-width="2.6" stroke-linecap="round"/>
   </symbol>
+  <symbol id="smiley" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="40" fill="var(--sun,#fff)" class="lnf"/>
+    <circle cx="38" cy="44" r="4" class="dot"/><circle cx="62" cy="44" r="4" class="dot"/>
+    <path d="M34 62 Q50 76 66 62" class="ln"/>
+  </symbol>
+  <symbol id="thumb" viewBox="0 0 100 100">
+    <path d="M18 46 L34 46 L34 90 L22 90 Q18 90 18 86 Z" fill="var(--sky,#fff)" class="lnf"/>
+    <path d="M34 48 L46 24 Q50 14 58 18 Q64 21 62 30 L58 46 L82 46 Q90 46 88 55 L82 82 Q80 90 72 90 L34 90 Z"
+          fill="var(--skin,#fff)" class="lnf"/>
+  </symbol>
 </defs></svg>
 
 <!-- ============================================================= PAGE 1 · COVER -->
@@ -354,7 +368,8 @@
 <!-- ============================================================= PAGE 5 · COLORING PAGE -->
 <section class="page">
   <div class="band1"><h2>Color the Story</h2></div>
-  <div class="art" style="flex:1;margin:10px 0;" data-slug="sower_coloring_[ED].png">
+  <p class="sub" style="margin-top:6px;">Best for ages 3–10 · grab your crayons!</p>
+  <div class="art forceline" style="flex:1;margin:6px 0;" data-slug="sower_coloring_lineart.png">
     <svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet"><use href="#field"/>
       <use href="#sower" x="40" y="150" width="180" height="234"/>
       <g class="dot"><circle cx="235" cy="230" r="5"/><circle cx="275" cy="215" r="5"/><circle cx="315" cy="222" r="5"/><circle cx="360" cy="240" r="5"/></g>
@@ -487,7 +502,7 @@
   <div class="frame" style="align-items:center;justify-content:center;">
     <svg class="sprig tl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig tr" viewBox="0 0 44 44"><use href="#sprig"/></svg>
     <svg class="sprig bl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig br" viewBox="0 0 44 44"><use href="#sprig"/></svg>
-    <div id="maze" style="flex:1;width:100%;display:flex;align-items:center;justify-content:center;"></div>
+    <div id="maze" style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;"></div>
   </div>
   <div class="band2">Start at the seed &middot; finish at the good plant</div>
   <div class="foot"><span>Activity &middot; Maze</span><span><b>Bible Explorer Kids</b></span></div>
@@ -718,32 +733,121 @@
     <svg class="sprig bl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig br" viewBox="0 0 44 44"><use href="#sprig"/></svg>
 
     <div class="trivia"><span class="agechip">Ages 3–5</span>
-      <div class="q" style="margin-top:6px;">1. Which soil grows the BEST plants?</div>
-      <span class="opt"><span class="bub"></span>the hard path</span><span class="opt"><span class="bub"></span>the rocks</span><span class="opt"><span class="bub"></span>the good soil</span>
-      <div class="q" style="margin-top:6px;">2. What did the farmer plant?</div>
-      <span class="opt"><span class="bub"></span>seeds</span><span class="opt"><span class="bub"></span>rocks</span><span class="opt"><span class="bub"></span>shoes</span>
+      <div class="q" style="margin-top:6px;">1. Who went out to plant the seed? <i>(Luke 8:5)</i></div>
+      <span class="opt"><span class="bub"></span>a farmer</span><span class="opt"><span class="bub"></span>a king</span><span class="opt"><span class="bub"></span>a fisherman</span>
+      <div class="q" style="margin-top:6px;">2. Which ground grew a happy, big plant?</div>
+      <span class="opt"><span class="bub"></span>the good soil</span><span class="opt"><span class="bub"></span>the hard path</span>
     </div>
 
     <div class="trivia"><span class="agechip">Ages 6–8</span>
-      <div class="q" style="margin-top:6px;">1. Who ate the seed that fell on the path?</div>
-      <span class="opt"><span class="bub"></span>birds</span><span class="opt"><span class="bub"></span>sheep</span><span class="opt"><span class="bub"></span>fish</span>
-      <div class="q" style="margin-top:6px;">2. The plant on rocky ground had no…</div>
-      <span class="opt"><span class="bub"></span>roots</span><span class="opt"><span class="bub"></span>color</span><span class="opt"><span class="bub"></span>name</span>
-      <div class="q" style="margin-top:6px;">3. What choked the seed among the thorns?</div>
-      <span class="opt"><span class="bub"></span>weeds &amp; worries</span><span class="opt"><span class="bub"></span>rain</span><span class="opt"><span class="bub"></span>sunshine</span>
+      <div class="q" style="margin-top:6px;">1. What happened to the seed on the path? <i>(Luke 8:5)</i></div>
+      <span class="opt"><span class="bub"></span>the birds ate it</span><span class="opt"><span class="bub"></span>it grew tall</span><span class="opt"><span class="bub"></span>it turned to gold</span>
+      <div class="q" style="margin-top:6px;">2. Why did the plant on the rock dry up? <i>(Luke 8:6)</i></div>
+      <span class="opt"><span class="bub"></span>it had no moisture/roots</span><span class="opt"><span class="bub"></span>it was too tall</span>
+      <div class="q" style="margin-top:6px;">3. What grew up and choked the seed? <i>(Luke 8:7)</i></div>
+      <span class="opt"><span class="bub"></span>thorns</span><span class="opt"><span class="bub"></span>flowers</span><span class="opt"><span class="bub"></span>trees</span>
     </div>
 
     <div class="trivia"><span class="agechip">Ages 9–12</span>
-      <div class="q" style="margin-top:6px;">1. In the parable, the <b>seed</b> stands for… <i>(Luke 8:11)</i></div>
-      <span class="opt"><span class="bub"></span>God’s Word</span><span class="opt"><span class="bub"></span>real seeds</span><span class="opt"><span class="bub"></span>money</span>
-      <div class="q" style="margin-top:6px;">2. Being “good soil” means I…</div>
-      <span class="opt"><span class="bub"></span>hear, keep &amp; obey God’s Word</span><span class="opt"><span class="bub"></span>hear it then forget it</span>
-      <div class="q" style="margin-top:6px;">3. Write ONE “thorn” that can choke your faith, and one way to pull it out:</div>
+      <div class="q" style="margin-top:6px;">1. Jesus said the seed is… <i>(Luke 8:11)</i></div>
+      <span class="opt"><span class="bub"></span>the word of God</span><span class="opt"><span class="bub"></span>money</span><span class="opt"><span class="bub"></span>real wheat</span>
+      <div class="q" style="margin-top:6px;">2. The good soil hears the word, keeps it, and… <i>(Luke 8:15)</i></div>
+      <span class="opt"><span class="bub"></span>patiently bears fruit</span><span class="opt"><span class="bub"></span>forgets it</span>
+      <div class="q" style="margin-top:6px;">3. In Matthew 13:23 the good-soil person hears the word and ___ it.</div>
+      <span class="opt"><span class="bub"></span>understands</span><span class="opt"><span class="bub"></span>ignores</span>
+      <div class="q" style="margin-top:6px;">Write it: one way I’ll be “good soil” this week —</div>
       <div class="line" style="border-bottom:2px dotted #9a8f78;height:20px;"></div>
     </div>
-    <div style="text-align:center;font-size:10px;color:#b0a68e;margin-top:2px;">Teacher key — 3–5: good soil, seeds · 6–8: birds, roots, weeds &amp; worries · 9–12: God’s Word, hear-keep-obey</div>
+    <div style="text-align:center;font-size:10px;color:#b0a68e;margin-top:2px;">Teacher key — 3–5: a farmer, good soil · 6–8: birds ate it, no moisture/roots, thorns · 9–12: word of God, patiently bears fruit, understands</div>
   </div>
   <div class="foot"><span>Age-tiered trivia</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ============================================================= ACTIVITY · GOOD SEEDS OR WEEDS (sort) -->
+<section class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span class="pagetag">CUT &amp; SORT</span><span class="agetag">Ages 5–10</span>
+  </div>
+  <div class="htitle"><div class="h">Good Seeds or Weeds?</div><div class="s">What grows good fruit in your heart — and what’s a weed to pull?</div></div>
+  <div class="legend" style="margin:6px 0;">
+    <span class="li"><svg viewBox="0 0 120 110" width="20"><use href="#heart"/></svg>= a GOOD seed &#127793;</span>
+    <span class="li"><svg viewBox="0 0 100 100" width="18" style="transform:rotate(180deg)"><use href="#thumb"/></svg>= a WEED to pull</span>
+    <span class="li"><svg viewBox="0 0 100 100" width="18"><use href="#smiley"/></svg>= one I’ll do this week</span>
+  </div>
+  <div class="frame" style="gap:10px;">
+    <svg class="sprig tl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig tr" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <svg class="sprig bl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig br" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <div style="display:flex;gap:12px;flex:1;">
+      <div class="sortzone" style="flex:1;"><div class="zt" style="color:#3f6b1e;"><svg viewBox="0 0 120 110" width="20"><use href="#heart"/></svg> Good Soil — paste good seeds</div><div class="zdrop"></div></div>
+      <div class="sortzone" style="flex:1;"><div class="zt" style="color:#8a5a2a;"><svg viewBox="0 0 100 100" width="18" style="transform:rotate(180deg)"><use href="#thumb"/></svg> Weeds — pull these out</div><div class="zdrop"></div></div>
+    </div>
+    <div style="text-align:center;"><span class="ribbon">✂ cut out the choices, then sort them</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <div class="wordcard">Kindness</div><div class="wordcard">Lying</div><div class="wordcard">Sharing</div><div class="wordcard">Anger</div>
+      <div class="wordcard">Forgiving</div><div class="wordcard">Jealousy</div><div class="wordcard">Praying</div><div class="wordcard">Grumbling</div>
+      <div class="wordcard">Obeying</div><div class="wordcard">Selfishness</div><div class="wordcard">Helping</div><div class="wordcard">Unkind words</div>
+    </div>
+  </div>
+  <div class="foot"><span class="cutnote">✂ Cut &amp; sort · stamp a &#9829; on good seeds</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ============================================================= ACTIVITY · VERSE UNSCRAMBLE -->
+<section class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span class="pagetag">PUZZLE</span><span class="agetag">Ages 7–12</span>
+  </div>
+  <div class="htitle"><div class="h">Unscramble the Words</div><div class="s">Every word comes from the Parable of the Sower</div></div>
+  <div class="frame" style="justify-content:center;">
+    <svg class="sprig tl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig tr" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <svg class="sprig bl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig br" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <div style="display:flex;gap:24px;">
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="scram"><span class="w">D E E S</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">W R O S E</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">L O I S</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">T H P A</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">T A E H W</span><span class="ln"></span></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="scram"><span class="w">S K O R C</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">T R A E H</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">O T O R S</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">D R O W</span><span class="ln"></span></div>
+        <div class="scram"><span class="w">V A H R T S E</span><span class="ln"></span></div>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:center;"><span class="ribbon">Word Bank</span></div>
+    <div style="text-align:center;margin-top:8px;font-family:'Baloo 2',cursive;color:#3f6b1e;font-size:15px;letter-spacing:1px;">
+      SEED &middot; SOWER &middot; SOIL &middot; PATH &middot; WHEAT &middot; ROCKS &middot; HEART &middot; ROOTS &middot; WORD &middot; HARVEST</div>
+  </div>
+  <div class="foot"><span>Activity &middot; Unscramble</span><span><b>Bible Explorer Kids</b></span></div>
+</section>
+
+<!-- ============================================================= ACTIVITY · SCRIPTURE CARDS -->
+<section class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span class="pagetag">TAKE HOME</span><span class="agetag">All ages</span>
+  </div>
+  <div class="htitle"><div class="h">Scripture Cards to Keep</div><div class="s">Cut them out, colour the border, and take one home &#9825;</div></div>
+  <div class="frame" style="justify-content:center;">
+    <svg class="sprig tl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig tr" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <svg class="sprig bl" viewBox="0 0 44 44"><use href="#sprig"/></svg><svg class="sprig br" viewBox="0 0 44 44"><use href="#sprig"/></svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="versecard"><div class="ref">Luke 8:11</div><div class="vt">“The seed is the word of God.”</div>
+        <svg viewBox="0 0 70 150" width="18" style="position:absolute;top:8px;right:10px;"><use href="#wheat"/></svg></div>
+      <div class="versecard"><div class="ref">Matthew 13:23</div><div class="vt">“The good soil is the one who hears the word and understands it, and bears good fruit.”</div>
+        <svg viewBox="0 0 70 150" width="18" style="position:absolute;top:8px;right:10px;"><use href="#wheat"/></svg></div>
+      <div class="versecard"><div class="ref">Matthew 13:16</div><div class="vt">“Blessed are your eyes, for they see, and your ears, for they hear.”</div>
+        <svg viewBox="0 0 120 110" width="18" style="position:absolute;top:8px;right:10px;"><use href="#heart"/></svg></div>
+      <div class="versecard"><div class="ref">Luke 8:15</div><div class="vt">“The seed on good soil are those who hear, keep it, and bear fruit with patience.”</div>
+        <svg viewBox="0 0 90 120" width="18" style="position:absolute;top:8px;right:10px;"><use href="#plant"/></svg></div>
+      <div class="versecard"><div class="ref">Matthew 13:12</div><div class="vt">“Whoever has, to him more will be given, and he will have abundance.”</div>
+        <svg viewBox="0 0 40 52" width="14" style="position:absolute;top:8px;right:10px;"><use href="#seed"/></svg></div>
+      <div class="versecard"><div class="ref">Galatians 6:9</div><div class="vt">“Let us not grow weary of doing good, for in due season we shall reap.”</div>
+        <svg viewBox="0 0 90 120" width="18" style="position:absolute;top:8px;right:10px;"><use href="#plant"/></svg></div>
+    </div>
+  </div>
+  <div class="foot"><span class="cutnote">✂ 6 take-home cards</span><span><b>Bible Explorer Kids</b></span></div>
 </section>
 
 <!-- ============================================================= PAGE 12 · TERMS -->
@@ -809,20 +913,41 @@
           flex-direction:column; align-items:center; text-align:center; }
   /* ---- puzzles ---- */
   .cw{ display:grid; }
-  .cw .cell{ width:23px; height:23px; border:1.6px solid #22303a; position:relative; background:#fff; }
-  .cw .blk{ width:23px; height:23px; background:transparent; }
-  .cw .cell .num{ position:absolute; top:0; left:1.5px; font-size:8px; color:#556; font-weight:800; line-height:1.05; }
-  .cluelist p{ margin:2px 0; font-size:12px; color:#4a4030; line-height:1.3; }
-  .cluelist b{ color:var(--titlecol,#22303a); }
-  .ws{ display:grid; border:2.4px solid var(--frame,#555); border-radius:8px; overflow:hidden; }
-  .ws .wc{ width:26px; height:26px; display:flex; align-items:center; justify-content:center;
-           font-family:'Baloo 2',cursive; font-size:15px; color:#3a4a3a; }
-  .wslist{ columns:2; column-gap:20px; font-size:13px; color:#4a4030; font-weight:700; line-height:1.7; text-align:center; }
+  .cw .cell{ width:27px; height:27px; border:2px solid #22303a; position:relative; background:#fff; }
+  .cw .blk{ width:27px; height:27px; background:transparent; }
+  .cw .cell .num{ position:absolute; top:0; left:2px; font-size:10px; color:#2f7fb5; font-weight:800; line-height:1.1; font-family:'Baloo 2',cursive; }
+  .cluelist p{ margin:3px 0; font-size:13.5px; color:#4a4030; line-height:1.35; }
+  .cluelist b{ color:#2f7fb5; font-family:'Baloo 2',cursive; }
+  .ws{ display:grid; border:2.6px solid var(--frame,#555); border-radius:10px; overflow:hidden; }
+  .ws .wc{ width:31px; height:31px; display:flex; align-items:center; justify-content:center;
+           font-family:'Baloo 2',cursive; font-size:18px; color:#3a4a3a; }
+  .wslist{ columns:2; column-gap:20px; font-size:15px; color:#4a4030; font-weight:700; line-height:1.9; text-align:center; font-family:'Baloo 2',cursive; }
   .wslist span{ display:block; }
+  /* force line-art (coloring page stays colourable in BOTH editions) */
+  .forceline{ --sky:#fff;--sun:#fff;--cloud:#fff;--skin:#fff;--robe:#fff;--scarf:#fff;--sash:#fff;--pouch:#fff;
+    --seed:#fff;--path:#fff;--rocky:#fff;--thorng:#fff;--good:#fff;--rocky2:#fff;--wither:#fff;--thorn:#fff;
+    --grain:#fff;--leaf:#fff;--plant:#fff;--heart:#fff;--star:#fff; }
   .countrow{ display:flex; align-items:center; gap:7px; border:2px dashed #888; border-radius:10px; padding:5px 8px;
              font-weight:700; color:#4a4030; font-size:12.5px; }
   .countrow .cb{ margin-left:auto; width:30px; height:20px; border:2px solid #6a7a4a; border-radius:6px; flex:0 0 auto; }
   .bubrow .bub{ margin:0 2px; background:#fff; }
+  /* ---- sort / legend / unscramble / scripture cards ---- */
+  .legend{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; font-size:12.5px; color:#4a4030; font-weight:700; }
+  .legend .li{ display:inline-flex; align-items:center; gap:6px; }
+  .sortzone{ border:3px solid #22303a; border-radius:14px; padding:8px 10px; display:flex; flex-direction:column; min-height:1.5in; }
+  .sortzone .zt{ font-family:'Baloo 2',cursive; font-weight:800; text-align:center; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .sortzone .zdrop{ flex:1; border:2px dashed #888; border-radius:10px; margin-top:6px; }
+  .wordcard{ border:2.2px dashed #555; border-radius:14px; padding:7px 6px; display:flex; flex-direction:column; align-items:center; gap:3px;
+             font-weight:800; color:#3a3a30; font-size:12.5px; font-family:'Baloo 2',cursive; background:#fff; text-align:center; }
+  .scram{ display:flex; align-items:center; gap:12px; font-size:16px; font-weight:700; }
+  .scram .w{ font-family:'Baloo 2',cursive; letter-spacing:3px; color:#2f7fb5; min-width:1.6in; }
+  .scram .ln{ flex:1; border-bottom:2px dotted #9a8f78; height:20px; }
+  .versecard{ border:2.4px dashed #6a7a4a; border-radius:14px; padding:10px 12px; display:flex; flex-direction:column;
+              background:var(--rib,#fff); position:relative; }
+  .versecard .ref{ font-family:'Baloo 2',cursive; color:#2f7fb5; font-size:15px; }
+  .versecard .vt{ font-size:12.5px; color:#4a4030; font-style:italic; margin-top:5px; line-height:1.35; flex:1; }
+  .agetag{ display:inline-block; background:var(--rib,#fff); border:2px solid var(--frame,#555); color:var(--subcol,#22303a);
+           font-family:'Baloo 2',cursive; font-weight:800; font-size:11.5px; padding:1px 10px; border-radius:11px; }
 </style>
 
 <script src="puzzles.js"></script>
@@ -845,13 +970,13 @@
     var P = window.PUZZLES || {};
     (function(){ var d=P.maze, host=document.getElementById('maze'); if(!d||!host) return;
       var m=8, vb='-'+m+' -34 '+(d.W*d.cell+2*m)+' '+(d.H*d.cell+34+34);
-      host.innerHTML='<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid meet" style="height:100%;max-width:100%">'
+      host.innerHTML='<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:440px;height:auto;max-height:100%">'
         +'<use href="#seed" x="1" y="-32" width="18" height="24"/>'
         +'<path d="'+d.d+'" fill="none" stroke="#22303a" stroke-width="3" stroke-linecap="square"/>'
         +'<use href="#plant" x="'+((d.W-1)*d.cell+1)+'" y="'+(d.H*d.cell+1)+'" width="20" height="26"/></svg>';
     })();
     (function(){ var d=P.crossword, g=document.getElementById('cw-grid'); if(!d||!g) return;
-      g.style.gridTemplateColumns='repeat('+d.cols+',23px)';
+      g.style.gridTemplateColumns='repeat('+d.cols+',27px)';
       for(var r=0;r<d.rows;r++)for(var c=0;c<d.cols;c++){ var cell=d.grid[r][c], div=document.createElement('div');
         if(!cell){ div.className='blk'; } else { div.className='cell';
           if(cell.num){ var s=document.createElement('span'); s.className='num'; s.textContent=cell.num; div.appendChild(s); } }
@@ -861,10 +986,17 @@
       document.getElementById('cw-key').textContent='Answer key — '+d.across.concat(d.down).sort(function(a,b){return a.n-b.n;}).map(function(x){return x.n+' '+x.ans;}).join(' · ');
     })();
     (function(){ var d=P.wordsearch, g=document.getElementById('ws-grid'); if(!d||!g) return;
-      g.style.gridTemplateColumns='repeat('+d.N+',26px)';
+      g.style.gridTemplateColumns='repeat('+d.N+',31px)';
       for(var r=0;r<d.N;r++)for(var c=0;c<d.N;c++){ var w=document.createElement('div'); w.className='wc'; w.textContent=d.grid[r][c]; g.appendChild(w); }
       document.getElementById('ws-words').innerHTML=d.words.map(function(w){return '<span>'+w+'</span>';}).join('');
     })();
     document.querySelectorAll('.bubrow').forEach(function(el){ for(var i=0;i<8;i++){ var b=document.createElement('span'); b.className='bub'; el.appendChild(b);} });
+    // full-width grass strip so pages read as designed (not empty)
+    var grassD = P.grass || '';
+    document.querySelectorAll('.page').forEach(function(pg){
+      var d=document.createElement('div'); d.className='pagedeco';
+      d.innerHTML='<svg class="grass" viewBox="0 0 850 58" preserveAspectRatio="none"><path d="'+grassD+'" fill="var(--grass,#eef1ea)"/></svg>';
+      pg.insertBefore(d, pg.firstChild);
+    });
   })();
 </script>
