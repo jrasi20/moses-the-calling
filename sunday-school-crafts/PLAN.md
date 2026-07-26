@@ -149,6 +149,13 @@ activity · sunday school · christian kids · bible craft
 
 ---
 ## 9. Reference gallery (for a reviewing agent)
+**⭐ QUALITY BENCHMARK — the owner's latest finished product (match this):**
+- `../moses-adventure-journal/Moses_Adventure_Journal_COLOR_A4.pdf` (37 pages) + its
+  `LISTING.md` (ready Etsy listing) and `DESIGN_NOTES.md` (the exact visual system to copy:
+  gold frame, colour-coded verse/power/mission/reflection cards, rich storybook illustrations,
+  slab-serif + script fonts, journey map, trading card, badges, certificate, grown-ups guide).
+  The Sower pack must be elevated to this bar before listing.
+
 **Owner's own material (Google Drive — files not machine-readable, ask owner for screenshots/PNGs):**
 - Moses worksheet bundle: https://drive.google.com/drive/folders/1RiXXeG8zl1_ByWlaxG77acmVbGEUVXwq
 - Colour activities: https://drive.google.com/drive/folders/1pZp-leBN6NeLiH56NmTobpW7TKsRk4g6

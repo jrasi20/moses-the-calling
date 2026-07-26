@@ -9,11 +9,13 @@ re-run the LINE-ART variant** so the `color` and `bw` editions match. Filenames 
 
 ---
 ## 🎨 HOUSE STYLE TOKEN — paste in FRONT of every colour prompt
-> Modern flat children's-book vector illustration, wholesome and reverent, premium Sunday-school
-> printable style. Soft rounded shapes, bold clean navy outlines, gentle cel shading. Warm palette:
-> sky blue #CDEEFB, sunny gold #FFD23F, terracotta #E5573A, leaf green #7DB648, cream #FBF6EC.
-> Friendly diverse cartoon people, simple dot eyes, rosy cheeks, ancient Middle-Eastern robes &
-> head coverings. NO text, no words, no letters. Crisp, high detail, 300 DPI, print-ready.
+> **Match the Moses Adventure Journal look** (see `../moses-adventure-journal/DESIGN_NOTES.md`).
+> Rich, vibrant **storybook cartoon illustration** — warm cinematic lighting, soft painterly shading,
+> bold clean outlines, expressive friendly characters. NOT flat minimal vector. Wholesome and
+> reverent, premium Sunday-school quality. Warm palette: sky blue #CDEEFB, sunny gold #FFD23F,
+> terracotta #E5573A, leaf green #7DB648, cream #FBF6EC. Biblically-accurate ancient Middle-Eastern
+> robes, sashes & head coverings; friendly faces, rosy cheeks. NO text, no words, no letters.
+> High detail, 300 DPI, print-ready.
 
 ## ✏️ LINE-ART VARIANT — paste to get the matching `_bw` file
 > Clean coloring-book line art of the SAME image: bold uniform pure-black outlines, solid white
